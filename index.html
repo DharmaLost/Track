@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -16,507 +15,505 @@
 input[type=number]::-webkit-inner-spin-button,
 input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
 input[type=number] { -moz-appearance: textfield; }
-
+ 
 :root {
-–-bg: #08080f;
-–-card: #0f0f1a;
-–-card2: #141420;
-–-border: #1f1f30;
-–-border2: #2a2a40;
-–-purple: #7c5cfc;
-–-purple2: #9b7dfd;
-–-orange: #ff6b2b;
-–-orange2: #ff8c55;
-–-text: #f2eff8;
-–-text2: #9090aa;
-–-text3: #44445a;
+  --bg: #08080f;
+  --card: #0f0f1a;
+  --card2: #141420;
+  --border: #1f1f30;
+  --border2: #2a2a40;
+  --purple: #7c5cfc;
+  --purple2: #9b7dfd;
+  --orange: #ff6b2b;
+  --orange2: #ff8c55;
+  --text: #f2eff8;
+  --text2: #9090aa;
+  --text3: #44445a;
 }
-
+ 
 body {
-font-family: ‘Inter’, system-ui, sans-serif;
-background: var(–bg);
-color: var(–text);
-max-width: 430px;
-margin: 0 auto;
-display: flex;
-flex-direction: column;
-overflow: hidden;
-position: fixed;
-width: 100%;
-top: 0; left: 0; right: 0; bottom: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  max-width: 430px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  top: 0; left: 0; right: 0; bottom: 0;
 }
-
+ 
 /* HEADER */
 #header {
-padding: max(env(safe-area-inset-top), 46px) 22px 14px;
-background: linear-gradient(180deg, #0e0b20 0%, var(–bg) 100%);
-flex-shrink: 0;
-display: flex;
-align-items: flex-end;
-justify-content: space-between;
+  padding: max(env(safe-area-inset-top), 46px) 22px 14px;
+  background: linear-gradient(180deg, #0e0b20 0%, var(--bg) 100%);
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
 }
 #header h1 {
-font-family: ‘Syne’, sans-serif;
-font-size: 28px;
-font-weight: 900;
-letter-spacing: -1px;
-line-height: 1;
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1;
 }
-#header h1 em { color: var(–purple); font-style: normal; }
-#header .sub { font-size: 11px; color: var(–text3); margin-top: 3px; }
+#header h1 em { color: var(--purple); font-style: normal; }
+#header .sub { font-size: 11px; color: var(--text3); margin-top: 3px; }
 #header .byline { font-size: 10px; color: #2e2550; margin-top: 4px; font-style: italic; }
 #header .byline b { color: #5a3fcf; font-style: normal; font-weight: 600; }
 #date-chip {
-background: var(–card);
-border: 1px solid var(–border);
-border-radius: 20px;
-padding: 5px 12px;
-font-size: 11px;
-color: var(–text2);
-font-weight: 500;
-flex-shrink: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 11px;
+  color: var(--text2);
+  font-weight: 500;
+  flex-shrink: 0;
 }
-
+ 
 /* GOALS CARD */
 #goals-section { padding: 0 22px 0; flex-shrink: 0; }
 .goals-card {
-background: linear-gradient(135deg, #120e2a 0%, #0e0c20 60%, #150e1e 100%);
-border: 1px solid #2a2050;
-border-radius: 22px;
-padding: 18px 20px 16px;
-position: relative;
-overflow: hidden;
-margin-top: 14px;
+  background: linear-gradient(135deg, #120e2a 0%, #0e0c20 60%, #150e1e 100%);
+  border: 1px solid #2a2050;
+  border-radius: 22px;
+  padding: 18px 20px 16px;
+  position: relative;
+  overflow: hidden;
+  margin-top: 14px;
 }
 .goals-card::before {
-content: ‘’;
-position: absolute; top: -40px; right: -40px;
-width: 120px; height: 120px;
-background: radial-gradient(circle, rgba(124,92,252,0.15) 0%, transparent 70%);
-pointer-events: none;
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 120px; height: 120px;
+  background: radial-gradient(circle, rgba(124,92,252,0.15) 0%, transparent 70%);
+  pointer-events: none;
 }
 .goals-card::after {
-content: ‘’;
-position: absolute; bottom: -30px; left: -20px;
-width: 100px; height: 100px;
-background: radial-gradient(circle, rgba(255,107,43,0.1) 0%, transparent 70%);
-pointer-events: none;
+  content: '';
+  position: absolute; bottom: -30px; left: -20px;
+  width: 100px; height: 100px;
+  background: radial-gradient(circle, rgba(255,107,43,0.1) 0%, transparent 70%);
+  pointer-events: none;
 }
 .goals-cols { display: flex; gap: 14px; }
 .goals-col { flex: 1; }
 .goals-divider {
-width: 1px;
-background: linear-gradient(180deg, transparent, #2a2050, transparent);
-margin: 0 4px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, #2a2050, transparent);
+  margin: 0 4px;
 }
 .g-label { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
 .g-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
-.g-dot.prot { background: var(–purple2); }
-.g-dot.cal { background: var(–orange); }
+.g-dot.prot { background: var(--purple2); }
+.g-dot.cal { background: var(--orange); }
 .g-name {
-font-size: 10px; font-weight: 700;
-text-transform: uppercase; letter-spacing: 0.8px;
-color: var(–text2);
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.8px;
+  color: var(--text2);
 }
 .g-value {
-font-family: ‘Syne’, sans-serif;
-font-weight: 900; font-size: 36px;
-line-height: 1; letter-spacing: -1.5px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 900; font-size: 36px;
+  line-height: 1; letter-spacing: -1.5px;
 }
 .g-value.prot { color: #c4affe; }
 .g-value.cal { color: #ffaa77; }
 .g-meta { display: flex; align-items: baseline; gap: 5px; margin-top: 3px; }
 .g-unit { font-size: 12px; font-weight: 600; }
-.g-unit.prot { color: var(–purple); }
-.g-unit.cal { color: var(–orange); }
-.g-goal { font-size: 11px; color: var(–text3); font-weight: 500; }
+.g-unit.prot { color: var(--purple); }
+.g-unit.cal { color: var(--orange); }
+.g-goal { font-size: 11px; color: var(--text3); font-weight: 500; }
 .g-bar-wrap { margin-top: 10px; }
 .g-bar-bg {
-height: 6px;
-background: rgba(255,255,255,0.06);
-border-radius: 6px; overflow: hidden;
+  height: 6px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 6px; overflow: hidden;
 }
 .g-bar-fill {
-height: 100%; border-radius: 6px;
-transition: width 0.5s cubic-bezier(.4,0,.2,1);
-position: relative;
+  height: 100%; border-radius: 6px;
+  transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  position: relative;
 }
 .g-bar-fill.prot { background: linear-gradient(90deg, #6b3ff5, #a78bfa); }
 .g-bar-fill.cal { background: linear-gradient(90deg, #e85010, #ff9060); }
 .g-bar-fill::after {
-content: ‘’;
-position: absolute; right: 0; top: 0; bottom: 0;
-width: 4px; background: rgba(255,255,255,0.4); border-radius: 3px;
+  content: '';
+  position: absolute; right: 0; top: 0; bottom: 0;
+  width: 4px; background: rgba(255,255,255,0.4); border-radius: 3px;
 }
 .g-pct { font-size: 10px; font-weight: 700; margin-top: 5px; }
-.g-pct.prot { color: var(–purple); }
-.g-pct.cal { color: var(–orange); }
+.g-pct.prot { color: var(--purple); }
+.g-pct.cal { color: var(--orange); }
 #ratio-badge {
-margin-top: 14px; padding: 7px 14px;
-background: rgba(124,92,252,0.08);
-border: 1px solid rgba(124,92,252,0.15);
-border-radius: 10px;
-text-align: center; font-size: 11px; color: #6a5a9a; font-weight: 500;
-display: none;
+  margin-top: 14px; padding: 7px 14px;
+  background: rgba(124,92,252,0.08);
+  border: 1px solid rgba(124,92,252,0.15);
+  border-radius: 10px;
+  text-align: center; font-size: 11px; color: #6a5a9a; font-weight: 500;
+  display: none;
 }
-
+ 
 /* TABS */
 #tabs { padding: 16px 22px 12px; flex-shrink: 0; }
 .tab-bar {
-display: flex; background: var(–card);
-border: 1px solid var(–border);
-border-radius: 16px; padding: 4px; gap: 3px;
+  display: flex; background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px; padding: 4px; gap: 3px;
 }
 .tab-btn {
-flex: 1; padding: 9px 2px; border: none; border-radius: 12px;
-font-family: ‘Inter’, sans-serif; font-size: 11px; font-weight: 600;
-cursor: pointer; transition: all 0.2s;
-background: transparent; color: var(–text3); white-space: nowrap;
+  flex: 1; padding: 9px 2px; border: none; border-radius: 12px;
+  font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+  background: transparent; color: var(--text3); white-space: nowrap;
 }
 .tab-btn.active {
-background: linear-gradient(135deg, var(–purple), var(–purple2));
-color: #fff;
-box-shadow: 0 2px 12px rgba(124,92,252,0.35);
+  background: linear-gradient(135deg, var(--purple), var(--purple2));
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(124,92,252,0.35);
 }
-
+ 
 /* CONTENT */
 #content {
-flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
-padding: 0 22px;
-padding-bottom: calc(env(safe-area-inset-bottom) + 28px);
+  flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 0 22px;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 28px);
 }
-
+ 
 /* FAMILY PILLS */
 .family-wrap { margin-bottom: 14px; }
 .family-lbl {
-font-size: 10px; color: var(–text3); font-weight: 700;
-text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px;
+  font-size: 10px; color: var(--text3); font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px;
 }
 .pills-row {
-display: flex; gap: 7px; overflow-x: auto;
-padding-bottom: 2px; -webkit-overflow-scrolling: touch;
+  display: flex; gap: 7px; overflow-x: auto;
+  padding-bottom: 2px; -webkit-overflow-scrolling: touch;
 }
 .pill {
-flex-shrink: 0; padding: 7px 14px; border-radius: 22px;
-border: 1.5px solid var(–border2); background: var(–card);
-font-size: 12px; font-weight: 600; color: var(–text2);
-cursor: pointer; transition: all 0.18s; white-space: nowrap;
+  flex-shrink: 0; padding: 7px 14px; border-radius: 22px;
+  border: 1.5px solid var(--border2); background: var(--card);
+  font-size: 12px; font-weight: 600; color: var(--text2);
+  cursor: pointer; transition: all 0.18s; white-space: nowrap;
 }
 .pill.active {
-background: var(–purple); border-color: var(–purple); color: #fff;
-box-shadow: 0 2px 10px rgba(124,92,252,0.3);
+  background: var(--purple); border-color: var(--purple); color: #fff;
+  box-shadow: 0 2px 10px rgba(124,92,252,0.3);
 }
-
+ 
 /* SEARCH */
 .search-wrap { margin-bottom: 14px; position: relative; }
 .search-input {
-background: var(–card); border: 1.5px solid var(–border);
-border-radius: 13px; color: var(–text);
-font-family: ‘Inter’, sans-serif; font-size: 14px;
-padding: 11px 16px 11px 40px; width: 100%;
-outline: none; transition: border-color 0.2s;
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: 13px; color: var(--text);
+  font-family: 'Inter', sans-serif; font-size: 14px;
+  padding: 11px 16px 11px 40px; width: 100%;
+  outline: none; transition: border-color 0.2s;
 }
-.search-input:focus { border-color: var(–purple); }
-.search-input::placeholder { color: var(–text3); }
+.search-input:focus { border-color: var(--purple); }
+.search-input::placeholder { color: var(--text3); }
 .search-icon {
-position: absolute; left: 14px; top: 50%;
-transform: translateY(-50%); font-size: 15px; pointer-events: none;
+  position: absolute; left: 14px; top: 50%;
+  transform: translateY(-50%); font-size: 15px; pointer-events: none;
 }
-
+ 
 /* FOOD CARD */
 .food-card {
-background: var(–card); border: 1.5px solid var(–border);
-border-radius: 16px; padding: 13px 14px; margin-bottom: 8px;
-transition: border-color 0.2s, background 0.2s;
-display: flex; align-items: center; gap: 11px;
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: 16px; padding: 13px 14px; margin-bottom: 8px;
+  transition: border-color 0.2s, background 0.2s;
+  display: flex; align-items: center; gap: 11px;
 }
 .food-card.active { border-color: rgba(124,92,252,0.5); background: #100e22; }
 .f-emoji { font-size: 26px; flex-shrink: 0; line-height: 1; }
 .f-info { flex: 1; min-width: 0; }
 .f-name { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.f-macros { font-size: 11px; color: var(–text3); margin-top: 3px; display: flex; gap: 8px; align-items: center; }
+.f-macros { font-size: 11px; color: var(--text3); margin-top: 3px; display: flex; gap: 8px; align-items: center; }
 .f-macros .p { color: #9b7dfd; font-weight: 600; }
 .f-macros .c { color: #ff8c55; font-weight: 600; }
 .f-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
 .gram-wrap { display: flex; align-items: center; gap: 5px; }
 .gram-input {
-background: var(–card2); border: 1.5px solid var(–border2); border-radius: 10px;
-color: var(–text); font-size: 15px; font-family: ‘Syne’, sans-serif; font-weight: 700;
-padding: 7px 8px; width: 68px; text-align: center; outline: none;
-transition: border-color 0.2s;
+  background: var(--card2); border: 1.5px solid var(--border2); border-radius: 10px;
+  color: var(--text); font-size: 15px; font-family: 'Syne', sans-serif; font-weight: 700;
+  padding: 7px 8px; width: 68px; text-align: center; outline: none;
+  transition: border-color 0.2s;
 }
-.gram-input:focus { border-color: var(–purple); }
-.gram-lbl { font-size: 11px; color: var(–text3); font-weight: 500; }
+.gram-input:focus { border-color: var(--purple); }
+.gram-lbl { font-size: 11px; color: var(--text3); font-weight: 500; }
 .f-calc {
-font-size: 10px; font-weight: 700; color: var(–purple2);
-background: rgba(124,92,252,0.1); border-radius: 6px; padding: 2px 7px;
+  font-size: 10px; font-weight: 700; color: var(--purple2);
+  background: rgba(124,92,252,0.1); border-radius: 6px; padding: 2px 7px;
 }
 .edit-food-btn {
-background: none; border: none; color: var(–text3);
-font-size: 14px; cursor: pointer; padding: 2px 4px;
-transition: color 0.2s; flex-shrink: 0;
+  background: none; border: none; color: var(--text3);
+  font-size: 14px; cursor: pointer; padding: 2px 4px;
+  transition: color 0.2s; flex-shrink: 0;
 }
-.edit-food-btn:active { color: var(–purple2); }
+.edit-food-btn:active { color: var(--purple2); }
 .custom-badge {
-background: rgba(124,92,252,0.12); border: 1px solid rgba(124,92,252,0.25);
-border-radius: 5px; color: #9b7dfd; font-size: 9px; font-weight: 700;
-padding: 1px 5px; margin-left: 5px; vertical-align: middle;
+  background: rgba(124,92,252,0.12); border: 1px solid rgba(124,92,252,0.25);
+  border-radius: 5px; color: #9b7dfd; font-size: 9px; font-weight: 700;
+  padding: 1px 5px; margin-left: 5px; vertical-align: middle;
 }
-
+ 
 /* EDIT MODAL */
 #edit-overlay {
-position: fixed; inset: 0; background: rgba(0,0,0,0.75);
-z-index: 200; display: none;
-align-items: flex-end; justify-content: center;
+  position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+  z-index: 200; display: none;
+  align-items: flex-end; justify-content: center;
 }
 #edit-overlay.show { display: flex; }
 #edit-modal {
-background: #12111f;
-border: 1px solid #2a2050;
-border-radius: 24px 24px 0 0;
-padding: 24px 22px calc(env(safe-area-inset-bottom) + 24px);
-width: 100%; max-width: 430px;
-animation: slideUp 0.25s ease;
+  background: #12111f;
+  border: 1px solid #2a2050;
+  border-radius: 24px 24px 0 0;
+  padding: 24px 22px calc(env(safe-area-inset-bottom) + 24px);
+  width: 100%; max-width: 430px;
+  animation: slideUp 0.25s ease;
 }
 @keyframes slideUp {
-from { transform: translateY(40px); opacity: 0; }
-to { transform: translateY(0); opacity: 1; }
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
 .modal-title {
-font-family: ‘Syne’, sans-serif; font-size: 16px; font-weight: 800;
-margin-bottom: 18px; display: flex; align-items: center; gap: 10px;
+  font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800;
+  margin-bottom: 18px; display: flex; align-items: center; gap: 10px;
 }
 .modal-title span { flex: 1; }
 .modal-close {
-background: rgba(255,255,255,0.06); border: none;
-border-radius: 50%; width: 30px; height: 30px;
-color: var(–text2); font-size: 16px; cursor: pointer;
-display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.06); border: none;
+  border-radius: 50%; width: 30px; height: 30px;
+  color: var(--text2); font-size: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
 }
 .modal-row { display: flex; gap: 10px; margin-bottom: 0; }
 .modal-field { flex: 1; }
-.m-label { font-size: 11px; color: var(–text2); font-weight: 600; margin-bottom: 6px; }
+.m-label { font-size: 11px; color: var(--text2); font-weight: 600; margin-bottom: 6px; }
 .m-input {
-background: var(–card2); border: 1.5px solid var(–border2); border-radius: 12px;
-color: var(–text); font-family: ‘Inter’, sans-serif; font-size: 15px; font-weight: 600;
-padding: 11px 14px; width: 100%; outline: none; transition: border-color 0.2s;
+  background: var(--card2); border: 1.5px solid var(--border2); border-radius: 12px;
+  color: var(--text); font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600;
+  padding: 11px 14px; width: 100%; outline: none; transition: border-color 0.2s;
 }
-.m-input:focus { border-color: var(–purple); }
+.m-input:focus { border-color: var(--purple); }
 .modal-save {
-margin-top: 16px; width: 100%; border: none; border-radius: 14px;
-color: #fff; font-family: ‘Syne’, sans-serif; font-size: 16px; font-weight: 800;
-padding: 14px; cursor: pointer;
-background: linear-gradient(135deg, #6b3ff5, #9b6dff);
-box-shadow: 0 4px 20px rgba(107,63,245,0.35);
+  margin-top: 16px; width: 100%; border: none; border-radius: 14px;
+  color: #fff; font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800;
+  padding: 14px; cursor: pointer;
+  background: linear-gradient(135deg, #6b3ff5, #9b6dff);
+  box-shadow: 0 4px 20px rgba(107,63,245,0.35);
 }
-
+ 
 /* EMPTY */
-.empty { text-align: center; padding: 60px 20px; color: var(–text3); }
+.empty { text-align: center; padding: 60px 20px; color: var(--text3); }
 .empty .e-icon { font-size: 48px; margin-bottom: 12px; }
-.empty h3 { font-family: ‘Syne’, sans-serif; font-size: 17px; font-weight: 800; color: #333; margin-bottom: 6px; }
+.empty h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 800; color: #333; margin-bottom: 6px; }
 .empty p { font-size: 13px; }
-
+ 
 /* SUMMARY */
 .cat-row { display: flex; align-items: center; gap: 8px; margin: 18px 0 9px; }
 .cat-emo { font-size: 16px; }
 .cat-ttl {
-font-family: ‘Syne’, sans-serif; font-size: 11px; font-weight: 800;
-text-transform: uppercase; letter-spacing: 1px; color: var(–text2); flex: 1;
+  font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 1px; color: var(--text2); flex: 1;
 }
 .sum-card {
-background: var(–card); border: 1.5px solid var(–border); border-radius: 16px;
-padding: 12px 14px; margin-bottom: 8px;
-display: flex; align-items: center; gap: 11px;
+  background: var(--card); border: 1.5px solid var(--border); border-radius: 16px;
+  padding: 12px 14px; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 11px;
 }
 .s-macros { text-align: right; flex-shrink: 0; }
-.s-prot { color: #c4affe; font-weight: 700; font-size: 15px; font-family: ‘Syne’, sans-serif; }
+.s-prot { color: #c4affe; font-weight: 700; font-size: 15px; font-family: 'Syne', sans-serif; }
 .s-cal { color: #ffaa77; font-size: 11px; font-weight: 600; margin-top: 1px; }
-.s-g { font-size: 11px; color: var(–text3); margin-top: 2px; }
+.s-g { font-size: 11px; color: var(--text3); margin-top: 2px; }
 .rm-btn {
-background: rgba(255,70,70,0.1); border: 1px solid rgba(255,70,70,0.15);
-border-radius: 8px; color: #ff6060; cursor: pointer;
-font-size: 12px; padding: 6px 10px; flex-shrink: 0; transition: background 0.2s;
+  background: rgba(255,70,70,0.1); border: 1px solid rgba(255,70,70,0.15);
+  border-radius: 8px; color: #ff6060; cursor: pointer;
+  font-size: 12px; padding: 6px 10px; flex-shrink: 0; transition: background 0.2s;
 }
 .rm-btn:active { background: rgba(255,70,70,0.2); }
 .total-card {
-background: linear-gradient(135deg, #120e2a, #0e0c20);
-border: 1px solid #2a2050; border-radius: 16px;
-padding: 16px 18px; margin-top: 8px;
-display: flex; justify-content: space-between; align-items: center;
+  background: linear-gradient(135deg, #120e2a, #0e0c20);
+  border: 1px solid #2a2050; border-radius: 16px;
+  padding: 16px 18px; margin-top: 8px;
+  display: flex; justify-content: space-between; align-items: center;
 }
-.total-lbl { font-family: ‘Syne’, sans-serif; font-weight: 900; font-size: 16px; }
+.total-lbl { font-family: 'Syne', sans-serif; font-weight: 900; font-size: 16px; }
 .total-nums { display: flex; gap: 20px; }
 .tn { text-align: right; }
-.tn .v { font-family: ‘Syne’, sans-serif; font-weight: 900; font-size: 22px; }
+.tn .v { font-family: 'Syne', sans-serif; font-weight: 900; font-size: 22px; }
 .tn .l { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 1px; }
 .reset-btn {
-margin-top: 12px; width: 100%; background: transparent;
-border: 1.5px solid var(–border2); border-radius: 14px;
-color: var(–text3); font-family: ‘Inter’, sans-serif;
-font-size: 13px; font-weight: 600; padding: 12px; cursor: pointer;
+  margin-top: 12px; width: 100%; background: transparent;
+  border: 1.5px solid var(--border2); border-radius: 14px;
+  color: var(--text3); font-family: 'Inter', sans-serif;
+  font-size: 13px; font-weight: 600; padding: 12px; cursor: pointer;
 }
 .reset-btn:active { border-color: #ff6060; color: #ff6060; }
-
+ 
 /* ADD */
 .add-section { margin-bottom: 20px; }
 .sec-title {
-font-family: ‘Syne’, sans-serif; font-size: 12px; font-weight: 800;
-text-transform: uppercase; letter-spacing: 1px; color: var(–text2); margin-bottom: 13px;
+  font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 1px; color: var(--text2); margin-bottom: 13px;
 }
-.f-label { font-size: 11px; color: var(–text2); font-weight: 600; margin-bottom: 5px; }
+.f-label { font-size: 11px; color: var(--text2); font-weight: 600; margin-bottom: 5px; }
 .f-input {
-background: var(–card); border: 1.5px solid var(–border); border-radius: 12px;
-color: var(–text); font-family: ‘Inter’, sans-serif; font-size: 14px;
-padding: 11px 14px; width: 100%; outline: none;
-transition: border-color 0.2s; margin-bottom: 11px;
+  background: var(--card); border: 1.5px solid var(--border); border-radius: 12px;
+  color: var(--text); font-family: 'Inter', sans-serif; font-size: 14px;
+  padding: 11px 14px; width: 100%; outline: none;
+  transition: border-color 0.2s; margin-bottom: 11px;
 }
-.f-input:focus { border-color: var(–purple); }
-.f-input::placeholder { color: var(–text3); }
+.f-input:focus { border-color: var(--purple); }
+.f-input::placeholder { color: var(--text3); }
 .frow { display: flex; gap: 10px; }
 .frow .fw { flex: 1; }
 .f-select {
-background: var(–card); border: 1.5px solid var(–border); border-radius: 12px;
-color: var(–text); font-family: ‘Inter’, sans-serif; font-size: 14px;
-padding: 11px 14px; width: 100%; outline: none;
-margin-bottom: 11px; -webkit-appearance: none;
+  background: var(--card); border: 1.5px solid var(--border); border-radius: 12px;
+  color: var(--text); font-family: 'Inter', sans-serif; font-size: 14px;
+  padding: 11px 14px; width: 100%; outline: none;
+  margin-bottom: 11px; -webkit-appearance: none;
 }
 .cta-btn {
-width: 100%; border: none; border-radius: 14px; color: #fff;
-font-family: ‘Syne’, sans-serif; font-size: 16px; font-weight: 800;
-padding: 14px; cursor: pointer;
-background: linear-gradient(135deg, #6b3ff5, #9b6dff);
-box-shadow: 0 4px 20px rgba(107,63,245,0.35);
-transition: opacity 0.2s;
+  width: 100%; border: none; border-radius: 14px; color: #fff;
+  font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800;
+  padding: 14px; cursor: pointer;
+  background: linear-gradient(135deg, #6b3ff5, #9b6dff);
+  box-shadow: 0 4px 20px rgba(107,63,245,0.35);
+  transition: opacity 0.2s;
 }
 .cta-btn:active { opacity: 0.85; }
 .custom-item {
-background: var(–card); border: 1.5px solid var(–border); border-radius: 14px;
-padding: 12px 14px; margin-bottom: 8px;
-display: flex; align-items: center; gap: 10px;
+  background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+  padding: 12px 14px; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 10px;
 }
-
+ 
 /* SETTINGS */
 .settings-card {
-background: var(–card); border: 1.5px solid var(–border);
-border-radius: 18px; overflow: hidden; margin-bottom: 6px;
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: 18px; overflow: hidden; margin-bottom: 6px;
 }
 .settings-row {
-display: flex; align-items: center; gap: 13px; padding: 15px 16px;
-border-bottom: 1px solid var(–border);
+  display: flex; align-items: center; gap: 13px; padding: 15px 16px;
+  border-bottom: 1px solid var(--border);
 }
 .settings-row:last-child { border-bottom: none; }
 .s-icon { font-size: 22px; width: 32px; text-align: center; flex-shrink: 0; }
 .s-info { flex: 1; }
 .s-lbl { font-size: 14px; font-weight: 600; }
-.s-desc { font-size: 11px; color: var(–text3); margin-top: 1px; }
+.s-desc { font-size: 11px; color: var(--text3); margin-top: 1px; }
 .s-input {
-background: var(–card2); border: 1.5px solid var(–border2); border-radius: 10px;
-color: var(–text); font-family: ‘Syne’, sans-serif; font-size: 15px; font-weight: 700;
-padding: 8px 10px; width: 82px; text-align: center; outline: none;
-transition: border-color 0.2s;
+  background: var(--card2); border: 1.5px solid var(--border2); border-radius: 10px;
+  color: var(--text); font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700;
+  padding: 8px 10px; width: 82px; text-align: center; outline: none;
+  transition: border-color 0.2s;
 }
-.s-input:focus { border-color: var(–purple); }
-.s-unit { font-size: 11px; color: var(–text3); margin-left: 4px; flex-shrink: 0; }
+.s-input:focus { border-color: var(--purple); }
+.s-unit { font-size: 11px; color: var(--text3); margin-left: 4px; flex-shrink: 0; }
 .about-box {
-text-align: center; padding: 22px 16px;
-color: var(–text3); font-size: 11px; line-height: 2;
+  text-align: center; padding: 22px 16px;
+  color: var(--text3); font-size: 11px; line-height: 2;
 }
 .about-box b { color: #5a3fcf; font-style: italic; }
-
+ 
 /* TOAST */
 .toast {
-position: fixed; bottom: 80px; left: 50%;
-transform: translateX(-50%) translateY(16px);
-background: #0f2a18; border: 1px solid #1e5a30; border-radius: 12px;
-color: #4de88a; font-size: 13px; font-weight: 600; padding: 10px 20px;
-opacity: 0; transition: all 0.3s; pointer-events: none; white-space: nowrap; z-index: 999;
+  position: fixed; bottom: 80px; left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: #0f2a18; border: 1px solid #1e5a30; border-radius: 12px;
+  color: #4de88a; font-size: 13px; font-weight: 600; padding: 10px 20px;
+  opacity: 0; transition: all 0.3s; pointer-events: none; white-space: nowrap; z-index: 999;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
+ 
 @keyframes up { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
 .fi { animation: up 0.22s ease forwards; }
 </style>
-
 </head>
 <body>
-
+ 
 <div id="header">
-  <div>
-    <h1>ProTrack <em>&#9889;</em></h1>
-    <div class="sub">Suivi proteines &amp; calories</div>
-    <div class="byline">by <b>Tom Noel</b></div>
-  </div>
-  <div id="date-chip"></div>
+  <div>
+    <h1>ProTrack <em>&#9889;</em></h1>
+    <div class="sub">Suivi proteines &amp; calories</div>
+    <div class="byline">by <b>Tom Noel</b></div>
+  </div>
+  <div id="date-chip"></div>
 </div>
-
+ 
 <div id="goals-section">
-  <div class="goals-card">
-    <div class="goals-cols">
-      <div class="goals-col">
-        <div class="g-label"><div class="g-dot prot"></div><span class="g-name">Proteines</span></div>
-        <div class="g-value prot" id="gv-prot">0</div>
-        <div class="g-meta">
-          <span class="g-unit prot">g</span>
-          <span class="g-goal">/ <span id="ggoal-prot">150</span>g</span>
-        </div>
-        <div class="g-bar-wrap">
-          <div class="g-bar-bg"><div class="g-bar-fill prot" id="bar-prot" style="width:0%"></div></div>
-          <div class="g-pct prot" id="pct-prot">0%</div>
-        </div>
-      </div>
-      <div class="goals-divider"></div>
-      <div class="goals-col">
-        <div class="g-label"><div class="g-dot cal"></div><span class="g-name">Calories</span></div>
-        <div class="g-value cal" id="gv-cal">0</div>
-        <div class="g-meta">
-          <span class="g-unit cal">kcal</span>
-          <span class="g-goal">/ <span id="ggoal-cal">1800</span></span>
-        </div>
-        <div class="g-bar-wrap">
-          <div class="g-bar-bg"><div class="g-bar-fill cal" id="bar-cal" style="width:0%"></div></div>
-          <div class="g-pct cal" id="pct-cal">0%</div>
-        </div>
-      </div>
-    </div>
-    <div id="ratio-badge"></div>
-  </div>
+  <div class="goals-card">
+    <div class="goals-cols">
+      <div class="goals-col">
+        <div class="g-label"><div class="g-dot prot"></div><span class="g-name">Proteines</span></div>
+        <div class="g-value prot" id="gv-prot">0</div>
+        <div class="g-meta">
+          <span class="g-unit prot">g</span>
+          <span class="g-goal">/ <span id="ggoal-prot">150</span>g</span>
+        </div>
+        <div class="g-bar-wrap">
+          <div class="g-bar-bg"><div class="g-bar-fill prot" id="bar-prot" style="width:0%"></div></div>
+          <div class="g-pct prot" id="pct-prot">0%</div>
+        </div>
+      </div>
+      <div class="goals-divider"></div>
+      <div class="goals-col">
+        <div class="g-label"><div class="g-dot cal"></div><span class="g-name">Calories</span></div>
+        <div class="g-value cal" id="gv-cal">0</div>
+        <div class="g-meta">
+          <span class="g-unit cal">kcal</span>
+          <span class="g-goal">/ <span id="ggoal-cal">1800</span></span>
+        </div>
+        <div class="g-bar-wrap">
+          <div class="g-bar-bg"><div class="g-bar-fill cal" id="bar-cal" style="width:0%"></div></div>
+          <div class="g-pct cal" id="pct-cal">0%</div>
+        </div>
+      </div>
+    </div>
+    <div id="ratio-badge"></div>
+  </div>
 </div>
-
+ 
 <div id="tabs">
-  <div class="tab-bar">
-    <button class="tab-btn active" onclick="switchTab('foods')">&#127805; Aliments</button>
-    <button class="tab-btn"        onclick="switchTab('summary')">&#128203; Recap</button>
-    <button class="tab-btn"        onclick="switchTab('add')">&#43; Ajouter</button>
-    <button class="tab-btn"        onclick="switchTab('settings')">&#9881; Reglages</button>
-  </div>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('foods')">&#127805; Aliments</button>
+    <button class="tab-btn"        onclick="switchTab('summary')">&#128203; Recap</button>
+    <button class="tab-btn"        onclick="switchTab('add')">&#43; Ajouter</button>
+    <button class="tab-btn"        onclick="switchTab('settings')">&#9881; Reglages</button>
+  </div>
 </div>
-
+ 
 <div id="content"></div>
-
+ 
 <!-- EDIT MODAL -->
-
 <div id="edit-overlay" onclick="closeEdit(event)">
-  <div id="edit-modal">
-    <div class="modal-title">
-      <span id="edit-title">Modifier l'aliment</span>
-      <button class="modal-close" onclick="closeEditBtn()">&#10005;</button>
-    </div>
-    <div class="modal-row">
-      <div class="modal-field">
-        <div class="m-label">Proteines (g/100g)</div>
-        <input class="m-input" id="edit-prot" type="number" min="0" max="100" placeholder="0">
-      </div>
-      <div class="modal-field">
-        <div class="m-label">Calories (/100g)</div>
-        <input class="m-input" id="edit-cal" type="number" min="0" placeholder="0">
-      </div>
-    </div>
-    <button class="modal-save" onclick="saveEdit()">Enregistrer</button>
-  </div>
+  <div id="edit-modal">
+    <div class="modal-title">
+      <span id="edit-title">Modifier l'aliment</span>
+      <button class="modal-close" onclick="closeEditBtn()">&#10005;</button>
+    </div>
+    <div class="modal-row">
+      <div class="modal-field">
+        <div class="m-label">Proteines (g/100g)</div>
+        <input class="m-input" id="edit-prot" type="number" min="0" max="100" placeholder="0">
+      </div>
+      <div class="modal-field">
+        <div class="m-label">Calories (/100g)</div>
+        <input class="m-input" id="edit-cal" type="number" min="0" placeholder="0">
+      </div>
+    </div>
+    <button class="modal-save" onclick="saveEdit()">Enregistrer</button>
+  </div>
 </div>
-
+ 
 <div class="toast" id="toast"></div>
-
+ 
 <script>
 var goals = { prot: 150, cal: 1800 };
 var selected = {};
@@ -525,33 +522,398 @@ var search = '';
 var fam = 'all';
 var nextId = 100;
 var editingId = null;
-
+ 
 var CATS = [
-  { id: 'viande',      label: 'Volailles & Viandes', emoji: '&#129385;' },
-  { id: 'poisson',     label: 'Poissons & Crustaces', emoji: '&#128031;' },
-  { id: 'supplements', label: 'Supplements',           emoji: '&#129379;' },
-  { id: 'laitier',     label: 'Produits Laitiers',     emoji: '&#129371;' },
-  { id: 'vegetal',     label: 'Sources Vegetales',     emoji: '&#127807;' },
-  { id: 'custom',      label: 'Mes Aliments',          emoji: '&#11088;' },
+  { id: 'viande',      label: 'Volailles & Viandes', emoji: '&#129385;' },
+  { id: 'poisson',     label: 'Poissons & Crustaces', emoji: '&#128031;' },
+  { id: 'supplements', label: 'Supplements',           emoji: '&#129379;' },
+  { id: 'laitier',     label: 'Produits Laitiers',     emoji: '&#129371;' },
+  { id: 'vegetal',     label: 'Sources Vegetales',     emoji: '&#127807;' },
+  { id: 'custom',      label: 'Mes Aliments',          emoji: '&#11088;' },
 ];
-
+ 
 var FOODS = [
-  { id:1,  cat:'viande',      name:'Blanc de dinde',         emoji:'&#129427;', cal:104, prot:22 },
-  { id:2,  cat:'viande',      name:'Blanc de poulet',        emoji:'&#127831;', cal:110, prot:23 },
-  { id:3,  cat:'viande',      name:'Boeuf hache 5% MG',      emoji:'&#128004;', cal:137, prot:21 },
-  { id:4,  cat:'viande',      name:'Bison / Gibier',         emoji:'&#129470;', cal:109, prot:22 },
-  { id:5,  cat:'viande',      name:'Jambon dinde / poulet',  emoji:'&#129385;', cal:100, prot:18 },
-  { id:6,  cat:'viande',      name:'Jambon porc degraisse',  emoji:'&#128055;', cal:107, prot:18 },
-  { id:7,  cat:'viande',      name:'Viande des Grisons',     emoji:'&#129411;', cal:145, prot:28 },
-  { id:8,  cat:'viande',      name:'Bacon de dinde',         emoji:'&#129411;', cal:120, prot:17 },
-  { id:9,  cat:'viande',      name:'Escalope de veau',       emoji:'&#128004;', cal:105, prot:21 },
-  { id:10, cat:'viande',      name:'Roti de boeuf',          emoji:'&#129385;', cal:140, prot:26 },
-  { id:11, cat:'viande',      name:'Coeur de boeuf',         emoji:'&#10084;',  cal:112, prot:17 },
-  { id:12, cat:'viande',      name:'Filet de porc mignon',   emoji:'&#128055;', cal:108, prot:22 },
-  { id:13, cat:'poisson',     name:'Crevettes / Gambas',     emoji:'&#129424;', cal:85,  prot:18 },
-  { id:14, cat:'poisson',     name:'Cabillaud / Colin',      emoji:'&#128031;', cal:82,  prot:18 },
-  { id:15, cat:'poisson',     name:'Thon au naturel',        emoji:'&#128033;', cal:116, prot:26 },
-  { id:16, cat:'poisson',     name:'Noix de Saint-Jacques',  emoji:'&#128026;', cal:88,  prot:17 },
-  { id:17, cat:'poisson',     name:'Sole / Limande',         emoji:'&#128032;', cal:79,  prot:16 },
-  { id:18, cat:'poisson',     name:'Mousseline de crabe',    emoji:'&#129408;
-…
+  { id:1,  cat:'viande',      name:'Blanc de dinde',         emoji:'&#129427;', cal:104, prot:22 },
+  { id:2,  cat:'viande',      name:'Blanc de poulet',        emoji:'&#127831;', cal:110, prot:23 },
+  { id:3,  cat:'viande',      name:'Boeuf hache 5% MG',      emoji:'&#128004;', cal:137, prot:21 },
+  { id:4,  cat:'viande',      name:'Bison / Gibier',         emoji:'&#129470;', cal:109, prot:22 },
+  { id:5,  cat:'viande',      name:'Jambon dinde / poulet',  emoji:'&#129385;', cal:100, prot:18 },
+  { id:6,  cat:'viande',      name:'Jambon porc degraisse',  emoji:'&#128055;', cal:107, prot:18 },
+  { id:7,  cat:'viande',      name:'Viande des Grisons',     emoji:'&#129411;', cal:145, prot:28 },
+  { id:8,  cat:'viande',      name:'Bacon de dinde',         emoji:'&#129411;', cal:120, prot:17 },
+  { id:9,  cat:'viande',      name:'Escalope de veau',       emoji:'&#128004;', cal:105, prot:21 },
+  { id:10, cat:'viande',      name:'Roti de boeuf',          emoji:'&#129385;', cal:140, prot:26 },
+  { id:11, cat:'viande',      name:'Coeur de boeuf',         emoji:'&#10084;',  cal:112, prot:17 },
+  { id:12, cat:'viande',      name:'Filet de porc mignon',   emoji:'&#128055;', cal:108, prot:22 },
+  { id:13, cat:'poisson',     name:'Crevettes / Gambas',     emoji:'&#129424;', cal:85,  prot:18 },
+  { id:14, cat:'poisson',     name:'Cabillaud / Colin',      emoji:'&#128031;', cal:82,  prot:18 },
+  { id:15, cat:'poisson',     name:'Thon au naturel',        emoji:'&#128033;', cal:116, prot:26 },
+  { id:16, cat:'poisson',     name:'Noix de Saint-Jacques',  emoji:'&#128026;', cal:88,  prot:17 },
+  { id:17, cat:'poisson',     name:'Sole / Limande',         emoji:'&#128032;', cal:79,  prot:16 },
+  { id:18, cat:'poisson',     name:'Mousseline de crabe',    emoji:'&#129408;', cal:75,  prot:10 },
+  { id:19, cat:'poisson',     name:'Calamar / Seiche',       emoji:'&#129425;', cal:75,  prot:16 },
+  { id:20, cat:'poisson',     name:'Moules (nature)',        emoji:'&#129425;', cal:86,  prot:12 },
+  { id:21, cat:'supplements', name:'Isolat de Whey',         emoji:'&#128170;', cal:370, prot:90 },
+  { id:22, cat:'supplements', name:'Whey + lait ecreme',     emoji:'&#129371;', cal:380, prot:80 },
+  { id:23, cat:'supplements', name:'Caseine',                emoji:'&#127769;', cal:360, prot:82 },
+  { id:24, cat:'supplements', name:'Lait ecreme 0%',         emoji:'&#129371;', cal:34,  prot:3.4 },
+  { id:25, cat:'supplements', name:'Lait de soja',           emoji:'&#129379;', cal:33,  prot:3.3 },
+  { id:26, cat:'laitier',     name:"Blanc d'oeuf",           emoji:'&#129370;', cal:52,  prot:11 },
+  { id:27, cat:'laitier',     name:'Yaourt HP / Pudding',    emoji:'&#129579;', cal:59,  prot:10 },
+  { id:28, cat:'laitier',     name:'Skyr nature 0%',         emoji:'&#127862;', cal:63,  prot:11 },
+  { id:29, cat:'laitier',     name:'Fromage blanc 0%',       emoji:'&#129371;', cal:45,  prot:7.5 },
+  { id:30, cat:'laitier',     name:'Cottage cheese 0%',      emoji:'&#129472;', cal:72,  prot:12 },
+  { id:31, cat:'laitier',     name:'Petit-suisse 0%',        emoji:'&#127854;', cal:50,  prot:8 },
+  { id:32, cat:'laitier',     name:'Carre Frais 0%',         emoji:'&#129579;', cal:68,  prot:9 },
+  { id:33, cat:'laitier',     name:'Cancoillotte nature',    emoji:'&#129368;', cal:119, prot:11 },
+  { id:34, cat:'laitier',     name:'Fromage HP (tartiner)',  emoji:'&#129472;', cal:95,  prot:14 },
+  { id:35, cat:'laitier',     name:'St Moret Ligne',         emoji:'&#129579;', cal:115, prot:8 },
+  { id:36, cat:'laitier',     name:'Mozzarella Light',       emoji:'&#129472;', cal:149, prot:14 },
+  { id:37, cat:'laitier',     name:'Parmesan',               emoji:'&#129472;', cal:392, prot:36 },
+  { id:38, cat:'vegetal',     name:'Seitan',                 emoji:'&#127806;', cal:106, prot:21 },
+  { id:39, cat:'vegetal',     name:'Tofu soyeux',            emoji:'&#129379;', cal:55,  prot:5 },
+  { id:40, cat:'vegetal',     name:'Tofu ferme',             emoji:'&#129379;', cal:76,  prot:8 },
+  { id:41, cat:'vegetal',     name:'Tempeh nature',          emoji:'&#127807;', cal:193, prot:20 },
+  { id:42, cat:'vegetal',     name:'Levure dietetique',      emoji:'&#10024;',  cal:325, prot:45 },
+  { id:43, cat:'vegetal',     name:'Edamames',               emoji:'&#129803;', cal:122, prot:11 },
+  { id:44, cat:'vegetal',     name:'Lentilles corail',       emoji:'&#128992;', cal:100, prot:8 },
+  { id:45, cat:'vegetal',     name:'Haricots rouges',        emoji:'&#129379;', cal:127, prot:8.7 },
+  { id:46, cat:'vegetal',     name:'Champignons de Paris',   emoji:'&#127812;', cal:22,  prot:3.1 },
+  { id:47, cat:'vegetal',     name:'Epinards frais',         emoji:'&#129388;', cal:23,  prot:2.9 },
+  { id:48, cat:'vegetal',     name:'Asperges',               emoji:'&#127807;', cal:20,  prot:2.2 },
+  { id:49, cat:'vegetal',     name:'Brocoli',                emoji:'&#129382;', cal:34,  prot:2.8 },
+];
+ 
+// DATE
+(function() {
+  var d = new Date();
+  var days = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+  var months = ['jan','fev','mar','avr','mai','jun','jul','aou','sep','oct','nov','dec'];
+  document.getElementById('date-chip').textContent = days[d.getDay()] + ' ' + d.getDate() + ' ' + months[d.getMonth()];
+})();
+ 
+// PERSIST
+function load() {
+  try {
+    var s = localStorage.getItem('pt5_sel'); if (s) selected = JSON.parse(s);
+    var g = localStorage.getItem('pt5_goals'); if (g) goals = JSON.parse(g);
+    var ov = localStorage.getItem('pt5_overrides'); 
+    if (ov) {
+      var overrides = JSON.parse(ov);
+      Object.keys(overrides).forEach(function(id) {
+        var food = FOODS.find(function(f) { return f.id == id; });
+        if (food) { food.prot = overrides[id].prot; food.cal = overrides[id].cal; }
+      });
+    }
+    var cu = localStorage.getItem('pt5_custom');
+    if (cu) {
+      var c = JSON.parse(cu);
+      FOODS = FOODS.filter(function(f) { return f.id < 100; });
+      FOODS = FOODS.concat(c);
+      if (c.length) nextId = Math.max.apply(null, c.map(function(f) { return f.id; })) + 1;
+    }
+  } catch(e) {}
+}
+ 
+function save() {
+  try {
+    localStorage.setItem('pt5_sel', JSON.stringify(selected));
+    localStorage.setItem('pt5_goals', JSON.stringify(goals));
+    localStorage.setItem('pt5_custom', JSON.stringify(FOODS.filter(function(f) { return f.id >= 100; })));
+  } catch(e) {}
+}
+ 
+function saveOverride(id, prot, cal) {
+  try {
+    var ov = localStorage.getItem('pt5_overrides');
+    var overrides = ov ? JSON.parse(ov) : {};
+    overrides[id] = { prot: prot, cal: cal };
+    localStorage.setItem('pt5_overrides', JSON.stringify(overrides));
+  } catch(e) {}
+}
+ 
+// TOTALS
+function totals() {
+  var c = 0, p = 0;
+  Object.keys(selected).forEach(function(id) {
+    var g = selected[id];
+    var f = FOODS.find(function(x) { return x.id == id; });
+    if (f && g > 0) { c += (f.cal / 100) * g; p += (f.prot / 100) * g; }
+  });
+  return { cal: Math.round(c), prot: Math.round(p * 10) / 10 };
+}
+ 
+function updateUI() {
+  var t = totals();
+  document.getElementById('gv-prot').textContent = t.prot;
+  document.getElementById('gv-cal').textContent = t.cal;
+  document.getElementById('ggoal-prot').textContent = goals.prot;
+  document.getElementById('ggoal-cal').textContent = goals.cal;
+  var pp = Math.min((t.prot / goals.prot) * 100, 100);
+  var cp = Math.min((t.cal / goals.cal) * 100, 100);
+  document.getElementById('bar-prot').style.width = pp + '%';
+  document.getElementById('bar-cal').style.width = cp + '%';
+  document.getElementById('pct-prot').textContent = Math.round(pp) + '%';
+  document.getElementById('pct-cal').textContent = Math.round(cp) + '%';
+  var rb = document.getElementById('ratio-badge');
+  if (t.cal > 0) {
+    rb.style.display = 'block';
+    rb.textContent = 'Ratio : ' + Math.round((t.prot * 4 / t.cal) * 100) + '% des calories viennent des proteines';
+  } else {
+    rb.style.display = 'none';
+  }
+}
+ 
+// TABS
+function switchTab(t) {
+  tab = t;
+  document.querySelectorAll('.tab-btn').forEach(function(b, i) {
+    b.classList.toggle('active', ['foods','summary','add','settings'][i] === t);
+  });
+  render();
+}
+ 
+function render() {
+  var c = document.getElementById('content');
+  if (tab === 'foods') renderFoods(c);
+  else if (tab === 'summary') renderSummary(c);
+  else if (tab === 'add') renderAdd(c);
+  else renderSettings(c);
+}
+ 
+// FOODS
+function renderFoods(c) {
+  var activeCats = CATS.filter(function(cat) { return FOODS.some(function(f) { return f.cat === cat.id; }); });
+  var allFams = [{ id: 'all', label: 'Tout', emoji: '&#10022;' }].concat(activeCats);
+  var list = search
+    ? FOODS.filter(function(f) { return f.name.toLowerCase().indexOf(search.toLowerCase()) !== -1; })
+    : (fam === 'all' ? FOODS : FOODS.filter(function(f) { return f.cat === fam; }));
+ 
+  var html = '<div class="family-wrap"><div class="family-lbl">Famille</div><div class="pills-row">';
+  allFams.forEach(function(fa) {
+    var on = !search && fam === fa.id;
+    html += '<button class="pill ' + (on ? 'active' : '') + '" onclick="setFam(\'' + fa.id + '\')">' + fa.emoji + ' ' + fa.label + '</button>';
+  });
+  html += '</div></div>';
+  html += '<div class="search-wrap"><span class="search-icon">&#128269;</span><input class="search-input" type="text" placeholder="Rechercher un aliment..." value="' + search + '" oninput="search=this.value;render()" autocomplete="off"></div>';
+ 
+  if (!list.length) {
+    html += '<div class="empty"><div class="e-icon">&#128269;</div><h3>Aucun resultat</h3><p>Essaie un autre terme</p></div>';
+  } else {
+    list.forEach(function(f) { html += foodHTML(f); });
+  }
+  c.innerHTML = html;
+}
+ 
+function setFam(f) { fam = f; search = ''; render(); }
+ 
+function foodHTML(food) {
+  var g = selected[food.id] || '';
+  var on = g > 0;
+  var fc = on ? Math.round((food.cal / 100) * g) : 0;
+  var fp = on ? Math.round((food.prot / 100) * g * 10) / 10 : 0;
+  return '<div class="food-card ' + (on ? 'active' : '') + ' fi" id="card-' + food.id + '">'
+    + '<span class="f-emoji">' + food.emoji + '</span>'
+    + '<div class="f-info">'
+    + '<div class="f-name">' + food.name + (food.id >= 100 ? '<span class="custom-badge">perso</span>' : '') + '</div>'
+    + '<div class="f-macros"><span class="p">' + food.prot + 'g prot</span><span>&#183;</span><span class="c">' + food.cal + ' kcal</span><span style="color:var(--text3)">/100g</span></div>'
+    + '</div>'
+    + '<div class="f-right">'
+    + '<div style="display:flex;align-items:center;gap:6px">'
+    + '<button class="edit-food-btn" onclick="openEdit(' + food.id + ')" title="Modifier les valeurs">&#9998;</button>'
+    + '<div class="gram-wrap"><input class="gram-input" type="number" min="0" placeholder="0" value="' + g + '" oninput="upd(' + food.id + ',this.value)"><span class="gram-lbl">g</span></div>'
+    + '</div>'
+    + (on ? '<div class="f-calc">' + fp + 'g &middot; ' + fc + ' kcal</div>' : '')
+    + '</div>'
+    + '</div>';
+}
+ 
+function upd(id, val) {
+  var n = parseFloat(val);
+  selected[id] = (isNaN(n) || n <= 0) ? 0 : n;
+  if (!selected[id]) delete selected[id];
+  save(); updateUI();
+  var card = document.getElementById('card-' + id);
+  if (!card) return;
+  var food = FOODS.find(function(f) { return f.id == id; });
+  var g = selected[id] || 0;
+  if (g > 0) {
+    card.classList.add('active');
+    var fc = Math.round((food.cal / 100) * g);
+    var fp = Math.round((food.prot / 100) * g * 10) / 10;
+    var el = card.querySelector('.f-calc');
+    if (!el) { el = document.createElement('div'); el.className = 'f-calc'; card.querySelector('.f-right').appendChild(el); }
+    el.innerHTML = fp + 'g &middot; ' + fc + ' kcal';
+  } else {
+    card.classList.remove('active');
+    var el2 = card.querySelector('.f-calc'); if (el2) el2.remove();
+  }
+}
+ 
+// EDIT MODAL
+function openEdit(id) {
+  var food = FOODS.find(function(f) { return f.id == id; });
+  if (!food) return;
+  editingId = id;
+  document.getElementById('edit-title').textContent = food.name;
+  document.getElementById('edit-prot').value = food.prot;
+  document.getElementById('edit-cal').value = food.cal;
+  document.getElementById('edit-overlay').classList.add('show');
+}
+ 
+function closeEdit(e) {
+  if (e.target === document.getElementById('edit-overlay')) closeEditBtn();
+}
+ 
+function closeEditBtn() {
+  document.getElementById('edit-overlay').classList.remove('show');
+  editingId = null;
+}
+ 
+function saveEdit() {
+  var p = parseFloat(document.getElementById('edit-prot').value);
+  var c = parseFloat(document.getElementById('edit-cal').value);
+  if (isNaN(p) || isNaN(c) || p < 0 || c < 0) { alert('Valeurs invalides'); return; }
+  var food = FOODS.find(function(f) { return f.id == editingId; });
+  if (!food) return;
+  food.prot = p;
+  food.cal = c;
+  saveOverride(editingId, p, c);
+  save();
+  updateUI();
+  closeEditBtn();
+  toast('&#10003; ' + food.name + ' mis a jour !');
+  render();
+}
+ 
+// SUMMARY
+function renderSummary(c) {
+  var added = FOODS.filter(function(f) { return selected[f.id] > 0; });
+  if (!added.length) {
+    c.innerHTML = '<div class="empty"><div class="e-icon">&#127869;</div><h3>Rien encore</h3><p>Renseigne des grammes dans l\'onglet Aliments</p></div>';
+    return;
+  }
+  var t = totals();
+  var html = '';
+  CATS.forEach(function(cat) {
+    var foods = added.filter(function(f) { return f.cat === cat.id; });
+    if (!foods.length) return;
+    html += '<div class="cat-row"><span class="cat-emo">' + cat.emoji + '</span><span class="cat-ttl">' + cat.label + '</span></div>';
+    foods.forEach(function(food) {
+      var g = selected[food.id];
+      var fp = Math.round((food.prot / 100) * g * 10) / 10;
+      var fc = Math.round((food.cal / 100) * g);
+      html += '<div class="sum-card fi">'
+        + '<span class="f-emoji">' + food.emoji + '</span>'
+        + '<div class="f-info"><div class="f-name">' + food.name + '</div><div class="s-g">' + g + 'g</div></div>'
+        + '<div class="s-macros"><div class="s-prot">' + fp + 'g</div><div class="s-cal">' + fc + ' kcal</div></div>'
+        + '<button class="rm-btn" onclick="rmFood(' + food.id + ')">&#10005;</button>'
+        + '</div>';
+    });
+  });
+  html += '<div class="total-card">'
+    + '<div class="total-lbl">TOTAL</div>'
+    + '<div class="total-nums">'
+    + '<div class="tn"><div class="v" style="color:#c4affe">' + t.prot + 'g</div><div class="l" style="color:#5a4f80">proteines</div></div>'
+    + '<div class="tn"><div class="v" style="color:#ffaa77">' + t.cal + '</div><div class="l" style="color:#7a4a20">kcal</div></div>'
+    + '</div></div>';
+  html += '<button class="reset-btn" onclick="resetAll()">&#128465; Reinitialiser la journee</button>';
+  c.innerHTML = html;
+}
+ 
+function rmFood(id) { delete selected[id]; save(); updateUI(); render(); }
+function resetAll() { if (confirm('Reinitialiser ?')) { selected = {}; save(); updateUI(); render(); } }
+ 
+// ADD
+function renderAdd(c) {
+  var customs = FOODS.filter(function(f) { return f.id >= 100; });
+  var html = '<div class="add-section">'
+    + '<div class="sec-title">Nouvel aliment</div>'
+    + '<div class="f-label">Nom</div>'
+    + '<input class="f-input" id="an" type="text" placeholder="Ex: Oeuf entier" autocomplete="off">'
+    + '<div class="f-label">Emoji (optionnel)</div>'
+    + '<input class="f-input" id="ae" type="text" placeholder="&#127859;" style="font-size:20px" maxlength="4">'
+    + '<div class="f-label">Categorie</div>'
+    + '<select class="f-select" id="ac">'
+    + '<option value="viande">Volailles & Viandes</option>'
+    + '<option value="poisson">Poissons & Crustaces</option>'
+    + '<option value="supplements">Supplements</option>'
+    + '<option value="laitier">Produits Laitiers</option>'
+    + '<option value="vegetal">Sources Vegetales</option>'
+    + '<option value="custom">Mes Aliments</option>'
+    + '</select>'
+    + '<div class="frow">'
+    + '<div class="fw"><div class="f-label">Proteines (g/100g)</div><input class="f-input" id="ap" type="number" min="0" max="100" placeholder="0"></div>'
+    + '<div class="fw"><div class="f-label">Calories (/100g)</div><input class="f-input" id="acal" type="number" min="0" placeholder="0"></div>'
+    + '</div>'
+    + '<button class="cta-btn" onclick="addFood()">Ajouter a la liste</button>'
+    + '</div>';
+  if (customs.length) {
+    html += '<div class="sec-title" style="margin-top:4px">Mes aliments</div>';
+    customs.forEach(function(f) {
+      html += '<div class="custom-item">'
+        + '<span style="font-size:22px">' + f.emoji + '</span>'
+        + '<div class="f-info"><div class="f-name">' + f.name + '</div>'
+        + '<div class="f-macros"><span class="p">' + f.prot + 'g</span><span class="c">' + f.cal + 'kcal</span></div></div>'
+        + '<button class="edit-food-btn" onclick="openEdit(' + f.id + ')" style="font-size:16px;color:var(--text2)">&#9998;</button>'
+        + '<button class="rm-btn" onclick="delFood(' + f.id + ')">&#128465;</button>'
+        + '</div>';
+    });
+  }
+  c.innerHTML = html;
+}
+ 
+function addFood() {
+  var n = document.getElementById('an').value.trim();
+  var e = document.getElementById('ae').value.trim() || '&#127859;';
+  var cat = document.getElementById('ac').value;
+  var p = parseFloat(document.getElementById('ap').value);
+  var cal = parseFloat(document.getElementById('acal').value);
+  if (!n) { alert('Saisis un nom'); return; }
+  if (isNaN(p) || isNaN(cal)) { alert('Saisis les valeurs nutritionnelles'); return; }
+  FOODS.push({ id: nextId++, cat: cat, name: n, emoji: e, cal: cal, prot: p });
+  save();
+  toast('&#10003; ' + n + ' ajoute !');
+  renderAdd(document.getElementById('content'));
+}
+ 
+function delFood(id) {
+  if (confirm('Supprimer ?')) {
+    FOODS = FOODS.filter(function(f) { return f.id !== id; });
+    delete selected[id];
+    save(); render();
+  }
+}
+ 
+// SETTINGS
+function renderSettings(c) {
+  c.innerHTML = '<div style="margin-top:4px">'
+    + '<div class="sec-title" style="margin-bottom:12px">Objectifs quotidiens</div>'
+    + '<div class="settings-card">'
+    + '<div class="settings-row"><div class="s-icon">&#128156;</div><div class="s-info"><div class="s-lbl">Proteines</div><div class="s-desc">Objectif journalier en grammes</div></div><input class="s-input" id="sp" type="number" min="1" max="500" value="' + goals.prot + '"><span class="s-unit">g</span></div>'
+    + '<div class="settings-row"><div class="s-icon">&#128293;</div><div class="s-info"><div class="s-lbl">Calories</div><div class="s-desc">Objectif journalier en kcal</div></div><input class="s-input" id="sc" type="number" min="1" max="10000" value="' + goals.cal + '"><span class="s-unit">kcal</span></div>'
+    + '</div>'
+    + '<button class="cta-btn" style="margin-top:12px" onclick="saveGoals()">Enregistrer les objectifs</button>'
+    + '</div>'
+    + '<div class="about-box">ProTrack v5.0<br>by <b>Tom Noel</b><br>Donnees sauvegardees sur cet iPhone</div>';
+}
+ 
+function saveGoals() {
+  var p = parseInt(document.getElementById('sp').value);
+  var cal = parseInt(document.getElementById('sc').value);
+  if (!p || !cal || p < 1 || cal < 1) { alert('Valeurs invalides'); return; }
+  goals = { prot: p, cal: cal };
+  save(); updateUI();
+  toast('&#10003; Objectifs mis a jour !');
+}
+ 
+function toast(msg) {
+  var t = document.getElementById('toast');
+  t.innerHTML = msg; t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, 2500);
+}
+ 
+load(); updateUI(); render();
+</script>
+</body>
+</html
