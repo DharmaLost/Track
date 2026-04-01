@@ -1,579 +1,557 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+
+<html lang="fr">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.4">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 16.0px 'Helvetica Neue'; color: #1a1a1a; -webkit-text-stroke: #000000}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 16.0px 'Helvetica Neue'; -webkit-text-stroke: #000000; min-height: 18.0px}
-    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 16.0px 'Helvetica Neue'; color: #103cc0; -webkit-text-stroke: #103cc0}
-    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Arial; color: #1a1a1a; -webkit-text-stroke: #1a1a1a; background-color: #ffffff}
-    span.s1 {font-kerning: none; background-color: #ffffff}
-    span.s2 {font-kerning: none}
-    span.s3 {font-kerning: none; color: #1a1a1a; background-color: #ffffff; -webkit-text-stroke: 0px #000000}
-    span.s4 {text-decoration: underline ; font-kerning: none; color: #103cc0; -webkit-text-stroke: 0px #103cc0}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ProTrack">
+<meta name="theme-color" content="#08080f">
+<title>ProTrack</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
+::-webkit-scrollbar { display: none; }
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+input[type=number] { -moz-appearance: textfield; }
+
+:root {
+–-bg: #08080f;
+–-card: #0f0f1a;
+–-card2: #141420;
+–-border: #1f1f30;
+–-border2: #2a2a40;
+–-purple: #7c5cfc;
+–-purple2: #9b7dfd;
+–-orange: #ff6b2b;
+–-orange2: #ff8c55;
+–-text: #f2eff8;
+–-text2: #9090aa;
+–-text3: #44445a;
+}
+
+body {
+font-family: ‘Inter’, system-ui, sans-serif;
+background: var(–bg);
+color: var(–text);
+max-width: 430px;
+margin: 0 auto;
+display: flex;
+flex-direction: column;
+overflow: hidden;
+position: fixed;
+width: 100%;
+top: 0; left: 0; right: 0; bottom: 0;
+}
+
+/* HEADER */
+#header {
+padding: max(env(safe-area-inset-top), 46px) 22px 14px;
+background: linear-gradient(180deg, #0e0b20 0%, var(–bg) 100%);
+flex-shrink: 0;
+display: flex;
+align-items: flex-end;
+justify-content: space-between;
+}
+#header h1 {
+font-family: ‘Syne’, sans-serif;
+font-size: 28px;
+font-weight: 900;
+letter-spacing: -1px;
+line-height: 1;
+}
+#header h1 em { color: var(–purple); font-style: normal; }
+#header .sub { font-size: 11px; color: var(–text3); margin-top: 3px; }
+#header .byline { font-size: 10px; color: #2e2550; margin-top: 4px; font-style: italic; }
+#header .byline b { color: #5a3fcf; font-style: normal; font-weight: 600; }
+#date-chip {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 20px;
+padding: 5px 12px;
+font-size: 11px;
+color: var(–text2);
+font-weight: 500;
+flex-shrink: 0;
+}
+
+/* GOALS CARD */
+#goals-section { padding: 0 22px 0; flex-shrink: 0; }
+.goals-card {
+background: linear-gradient(135deg, #120e2a 0%, #0e0c20 60%, #150e1e 100%);
+border: 1px solid #2a2050;
+border-radius: 22px;
+padding: 18px 20px 16px;
+position: relative;
+overflow: hidden;
+margin-top: 14px;
+}
+.goals-card::before {
+content: ‘’;
+position: absolute; top: -40px; right: -40px;
+width: 120px; height: 120px;
+background: radial-gradient(circle, rgba(124,92,252,0.15) 0%, transparent 70%);
+pointer-events: none;
+}
+.goals-card::after {
+content: ‘’;
+position: absolute; bottom: -30px; left: -20px;
+width: 100px; height: 100px;
+background: radial-gradient(circle, rgba(255,107,43,0.1) 0%, transparent 70%);
+pointer-events: none;
+}
+.goals-cols { display: flex; gap: 14px; }
+.goals-col { flex: 1; }
+.goals-divider {
+width: 1px;
+background: linear-gradient(180deg, transparent, #2a2050, transparent);
+margin: 0 4px;
+}
+.g-label { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.g-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.g-dot.prot { background: var(–purple2); }
+.g-dot.cal { background: var(–orange); }
+.g-name {
+font-size: 10px; font-weight: 700;
+text-transform: uppercase; letter-spacing: 0.8px;
+color: var(–text2);
+}
+.g-value {
+font-family: ‘Syne’, sans-serif;
+font-weight: 900; font-size: 36px;
+line-height: 1; letter-spacing: -1.5px;
+}
+.g-value.prot { color: #c4affe; }
+.g-value.cal { color: #ffaa77; }
+.g-meta { display: flex; align-items: baseline; gap: 5px; margin-top: 3px; }
+.g-unit { font-size: 12px; font-weight: 600; }
+.g-unit.prot { color: var(–purple); }
+.g-unit.cal { color: var(–orange); }
+.g-goal { font-size: 11px; color: var(–text3); font-weight: 500; }
+.g-bar-wrap { margin-top: 10px; }
+.g-bar-bg {
+height: 6px;
+background: rgba(255,255,255,0.06);
+border-radius: 6px; overflow: hidden;
+}
+.g-bar-fill {
+height: 100%; border-radius: 6px;
+transition: width 0.5s cubic-bezier(.4,0,.2,1);
+position: relative;
+}
+.g-bar-fill.prot { background: linear-gradient(90deg, #6b3ff5, #a78bfa); }
+.g-bar-fill.cal { background: linear-gradient(90deg, #e85010, #ff9060); }
+.g-bar-fill::after {
+content: ‘’;
+position: absolute; right: 0; top: 0; bottom: 0;
+width: 4px; background: rgba(255,255,255,0.4); border-radius: 3px;
+}
+.g-pct { font-size: 10px; font-weight: 700; margin-top: 5px; }
+.g-pct.prot { color: var(–purple); }
+.g-pct.cal { color: var(–orange); }
+#ratio-badge {
+margin-top: 14px; padding: 7px 14px;
+background: rgba(124,92,252,0.08);
+border: 1px solid rgba(124,92,252,0.15);
+border-radius: 10px;
+text-align: center; font-size: 11px; color: #6a5a9a; font-weight: 500;
+display: none;
+}
+
+/* TABS */
+#tabs { padding: 16px 22px 12px; flex-shrink: 0; }
+.tab-bar {
+display: flex; background: var(–card);
+border: 1px solid var(–border);
+border-radius: 16px; padding: 4px; gap: 3px;
+}
+.tab-btn {
+flex: 1; padding: 9px 2px; border: none; border-radius: 12px;
+font-family: ‘Inter’, sans-serif; font-size: 11px; font-weight: 600;
+cursor: pointer; transition: all 0.2s;
+background: transparent; color: var(–text3); white-space: nowrap;
+}
+.tab-btn.active {
+background: linear-gradient(135deg, var(–purple), var(–purple2));
+color: #fff;
+box-shadow: 0 2px 12px rgba(124,92,252,0.35);
+}
+
+/* CONTENT */
+#content {
+flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+padding: 0 22px;
+padding-bottom: calc(env(safe-area-inset-bottom) + 28px);
+}
+
+/* FAMILY PILLS */
+.family-wrap { margin-bottom: 14px; }
+.family-lbl {
+font-size: 10px; color: var(–text3); font-weight: 700;
+text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px;
+}
+.pills-row {
+display: flex; gap: 7px; overflow-x: auto;
+padding-bottom: 2px; -webkit-overflow-scrolling: touch;
+}
+.pill {
+flex-shrink: 0; padding: 7px 14px; border-radius: 22px;
+border: 1.5px solid var(–border2); background: var(–card);
+font-size: 12px; font-weight: 600; color: var(–text2);
+cursor: pointer; transition: all 0.18s; white-space: nowrap;
+}
+.pill.active {
+background: var(–purple); border-color: var(–purple); color: #fff;
+box-shadow: 0 2px 10px rgba(124,92,252,0.3);
+}
+
+/* SEARCH */
+.search-wrap { margin-bottom: 14px; position: relative; }
+.search-input {
+background: var(–card); border: 1.5px solid var(–border);
+border-radius: 13px; color: var(–text);
+font-family: ‘Inter’, sans-serif; font-size: 14px;
+padding: 11px 16px 11px 40px; width: 100%;
+outline: none; transition: border-color 0.2s;
+}
+.search-input:focus { border-color: var(–purple); }
+.search-input::placeholder { color: var(–text3); }
+.search-icon {
+position: absolute; left: 14px; top: 50%;
+transform: translateY(-50%); font-size: 15px; pointer-events: none;
+}
+
+/* FOOD CARD */
+.food-card {
+background: var(–card); border: 1.5px solid var(–border);
+border-radius: 16px; padding: 13px 14px; margin-bottom: 8px;
+transition: border-color 0.2s, background 0.2s;
+display: flex; align-items: center; gap: 11px;
+}
+.food-card.active { border-color: rgba(124,92,252,0.5); background: #100e22; }
+.f-emoji { font-size: 26px; flex-shrink: 0; line-height: 1; }
+.f-info { flex: 1; min-width: 0; }
+.f-name { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.f-macros { font-size: 11px; color: var(–text3); margin-top: 3px; display: flex; gap: 8px; align-items: center; }
+.f-macros .p { color: #9b7dfd; font-weight: 600; }
+.f-macros .c { color: #ff8c55; font-weight: 600; }
+.f-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+.gram-wrap { display: flex; align-items: center; gap: 5px; }
+.gram-input {
+background: var(–card2); border: 1.5px solid var(–border2); border-radius: 10px;
+color: var(–text); font-size: 15px; font-family: ‘Syne’, sans-serif; font-weight: 700;
+padding: 7px 8px; width: 68px; text-align: center; outline: none;
+transition: border-color 0.2s;
+}
+.gram-input:focus { border-color: var(–purple); }
+.gram-lbl { font-size: 11px; color: var(–text3); font-weight: 500; }
+.f-calc {
+font-size: 10px; font-weight: 700; color: var(–purple2);
+background: rgba(124,92,252,0.1); border-radius: 6px; padding: 2px 7px;
+}
+.edit-food-btn {
+background: none; border: none; color: var(–text3);
+font-size: 14px; cursor: pointer; padding: 2px 4px;
+transition: color 0.2s; flex-shrink: 0;
+}
+.edit-food-btn:active { color: var(–purple2); }
+.custom-badge {
+background: rgba(124,92,252,0.12); border: 1px solid rgba(124,92,252,0.25);
+border-radius: 5px; color: #9b7dfd; font-size: 9px; font-weight: 700;
+padding: 1px 5px; margin-left: 5px; vertical-align: middle;
+}
+
+/* EDIT MODAL */
+#edit-overlay {
+position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+z-index: 200; display: none;
+align-items: flex-end; justify-content: center;
+}
+#edit-overlay.show { display: flex; }
+#edit-modal {
+background: #12111f;
+border: 1px solid #2a2050;
+border-radius: 24px 24px 0 0;
+padding: 24px 22px calc(env(safe-area-inset-bottom) + 24px);
+width: 100%; max-width: 430px;
+animation: slideUp 0.25s ease;
+}
+@keyframes slideUp {
+from { transform: translateY(40px); opacity: 0; }
+to { transform: translateY(0); opacity: 1; }
+}
+.modal-title {
+font-family: ‘Syne’, sans-serif; font-size: 16px; font-weight: 800;
+margin-bottom: 18px; display: flex; align-items: center; gap: 10px;
+}
+.modal-title span { flex: 1; }
+.modal-close {
+background: rgba(255,255,255,0.06); border: none;
+border-radius: 50%; width: 30px; height: 30px;
+color: var(–text2); font-size: 16px; cursor: pointer;
+display: flex; align-items: center; justify-content: center;
+}
+.modal-row { display: flex; gap: 10px; margin-bottom: 0; }
+.modal-field { flex: 1; }
+.m-label { font-size: 11px; color: var(–text2); font-weight: 600; margin-bottom: 6px; }
+.m-input {
+background: var(–card2); border: 1.5px solid var(–border2); border-radius: 12px;
+color: var(–text); font-family: ‘Inter’, sans-serif; font-size: 15px; font-weight: 600;
+padding: 11px 14px; width: 100%; outline: none; transition: border-color 0.2s;
+}
+.m-input:focus { border-color: var(–purple); }
+.modal-save {
+margin-top: 16px; width: 100%; border: none; border-radius: 14px;
+color: #fff; font-family: ‘Syne’, sans-serif; font-size: 16px; font-weight: 800;
+padding: 14px; cursor: pointer;
+background: linear-gradient(135deg, #6b3ff5, #9b6dff);
+box-shadow: 0 4px 20px rgba(107,63,245,0.35);
+}
+
+/* EMPTY */
+.empty { text-align: center; padding: 60px 20px; color: var(–text3); }
+.empty .e-icon { font-size: 48px; margin-bottom: 12px; }
+.empty h3 { font-family: ‘Syne’, sans-serif; font-size: 17px; font-weight: 800; color: #333; margin-bottom: 6px; }
+.empty p { font-size: 13px; }
+
+/* SUMMARY */
+.cat-row { display: flex; align-items: center; gap: 8px; margin: 18px 0 9px; }
+.cat-emo { font-size: 16px; }
+.cat-ttl {
+font-family: ‘Syne’, sans-serif; font-size: 11px; font-weight: 800;
+text-transform: uppercase; letter-spacing: 1px; color: var(–text2); flex: 1;
+}
+.sum-card {
+background: var(–card); border: 1.5px solid var(–border); border-radius: 16px;
+padding: 12px 14px; margin-bottom: 8px;
+display: flex; align-items: center; gap: 11px;
+}
+.s-macros { text-align: right; flex-shrink: 0; }
+.s-prot { color: #c4affe; font-weight: 700; font-size: 15px; font-family: ‘Syne’, sans-serif; }
+.s-cal { color: #ffaa77; font-size: 11px; font-weight: 600; margin-top: 1px; }
+.s-g { font-size: 11px; color: var(–text3); margin-top: 2px; }
+.rm-btn {
+background: rgba(255,70,70,0.1); border: 1px solid rgba(255,70,70,0.15);
+border-radius: 8px; color: #ff6060; cursor: pointer;
+font-size: 12px; padding: 6px 10px; flex-shrink: 0; transition: background 0.2s;
+}
+.rm-btn:active { background: rgba(255,70,70,0.2); }
+.total-card {
+background: linear-gradient(135deg, #120e2a, #0e0c20);
+border: 1px solid #2a2050; border-radius: 16px;
+padding: 16px 18px; margin-top: 8px;
+display: flex; justify-content: space-between; align-items: center;
+}
+.total-lbl { font-family: ‘Syne’, sans-serif; font-weight: 900; font-size: 16px; }
+.total-nums { display: flex; gap: 20px; }
+.tn { text-align: right; }
+.tn .v { font-family: ‘Syne’, sans-serif; font-weight: 900; font-size: 22px; }
+.tn .l { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 1px; }
+.reset-btn {
+margin-top: 12px; width: 100%; background: transparent;
+border: 1.5px solid var(–border2); border-radius: 14px;
+color: var(–text3); font-family: ‘Inter’, sans-serif;
+font-size: 13px; font-weight: 600; padding: 12px; cursor: pointer;
+}
+.reset-btn:active { border-color: #ff6060; color: #ff6060; }
+
+/* ADD */
+.add-section { margin-bottom: 20px; }
+.sec-title {
+font-family: ‘Syne’, sans-serif; font-size: 12px; font-weight: 800;
+text-transform: uppercase; letter-spacing: 1px; color: var(–text2); margin-bottom: 13px;
+}
+.f-label { font-size: 11px; color: var(–text2); font-weight: 600; margin-bottom: 5px; }
+.f-input {
+background: var(–card); border: 1.5px solid var(–border); border-radius: 12px;
+color: var(–text); font-family: ‘Inter’, sans-serif; font-size: 14px;
+padding: 11px 14px; width: 100%; outline: none;
+transition: border-color 0.2s; margin-bottom: 11px;
+}
+.f-input:focus { border-color: var(–purple); }
+.f-input::placeholder { color: var(–text3); }
+.frow { display: flex; gap: 10px; }
+.frow .fw { flex: 1; }
+.f-select {
+background: var(–card); border: 1.5px solid var(–border); border-radius: 12px;
+color: var(–text); font-family: ‘Inter’, sans-serif; font-size: 14px;
+padding: 11px 14px; width: 100%; outline: none;
+margin-bottom: 11px; -webkit-appearance: none;
+}
+.cta-btn {
+width: 100%; border: none; border-radius: 14px; color: #fff;
+font-family: ‘Syne’, sans-serif; font-size: 16px; font-weight: 800;
+padding: 14px; cursor: pointer;
+background: linear-gradient(135deg, #6b3ff5, #9b6dff);
+box-shadow: 0 4px 20px rgba(107,63,245,0.35);
+transition: opacity 0.2s;
+}
+.cta-btn:active { opacity: 0.85; }
+.custom-item {
+background: var(–card); border: 1.5px solid var(–border); border-radius: 14px;
+padding: 12px 14px; margin-bottom: 8px;
+display: flex; align-items: center; gap: 10px;
+}
+
+/* SETTINGS */
+.settings-card {
+background: var(–card); border: 1.5px solid var(–border);
+border-radius: 18px; overflow: hidden; margin-bottom: 6px;
+}
+.settings-row {
+display: flex; align-items: center; gap: 13px; padding: 15px 16px;
+border-bottom: 1px solid var(–border);
+}
+.settings-row:last-child { border-bottom: none; }
+.s-icon { font-size: 22px; width: 32px; text-align: center; flex-shrink: 0; }
+.s-info { flex: 1; }
+.s-lbl { font-size: 14px; font-weight: 600; }
+.s-desc { font-size: 11px; color: var(–text3); margin-top: 1px; }
+.s-input {
+background: var(–card2); border: 1.5px solid var(–border2); border-radius: 10px;
+color: var(–text); font-family: ‘Syne’, sans-serif; font-size: 15px; font-weight: 700;
+padding: 8px 10px; width: 82px; text-align: center; outline: none;
+transition: border-color 0.2s;
+}
+.s-input:focus { border-color: var(–purple); }
+.s-unit { font-size: 11px; color: var(–text3); margin-left: 4px; flex-shrink: 0; }
+.about-box {
+text-align: center; padding: 22px 16px;
+color: var(–text3); font-size: 11px; line-height: 2;
+}
+.about-box b { color: #5a3fcf; font-style: italic; }
+
+/* TOAST */
+.toast {
+position: fixed; bottom: 80px; left: 50%;
+transform: translateX(-50%) translateY(16px);
+background: #0f2a18; border: 1px solid #1e5a30; border-radius: 12px;
+color: #4de88a; font-size: 13px; font-weight: 600; padding: 10px 20px;
+opacity: 0; transition: all 0.3s; pointer-events: none; white-space: nowrap; z-index: 999;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@keyframes up { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+.fi { animation: up 0.22s ease forwards; }
+</style>
+
 </head>
 <body>
-<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">&lt;html lang="fr"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;head&gt;</span></p>
-<p class="p1"><span class="s1">&lt;meta charset="UTF-8"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;meta name="apple-mobile-web-app-capable" content="yes"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;meta name="apple-mobile-web-app-title" content="ProTrack"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;meta name="theme-color" content="#08080f"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;title&gt;ProTrack&lt;/title&gt;</span></p>
-<p class="p3"><span class="s3">&lt;link href="<a href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Syne:wght@700;800;900&amp;display=swap"><span class="s4">https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Syne:wght@700;800;900&amp;display=swap</span></a>" rel="stylesheet"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;style&gt;</span></p>
-<p class="p1"><span class="s1">* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }</span></p>
-<p class="p1"><span class="s1">::-webkit-scrollbar { display: none; }</span></p>
-<p class="p1"><span class="s1">input[type=number]::-webkit-inner-spin-button,</span></p>
-<p class="p1"><span class="s1">input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }</span></p>
-<p class="p1"><span class="s1">input[type=number] { -moz-appearance: textfield; }</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">:root {</span></p>
-<p class="p1"><span class="s1">–bg: #08080f;</span></p>
-<p class="p1"><span class="s1">–card: #0f0f1a;</span></p>
-<p class="p1"><span class="s1">–card2: #141420;</span></p>
-<p class="p1"><span class="s1">–border: #1f1f30;</span></p>
-<p class="p1"><span class="s1">–border2: #2a2a40;</span></p>
-<p class="p1"><span class="s1">–purple: #7c5cfc;</span></p>
-<p class="p1"><span class="s1">–purple2: #9b7dfd;</span></p>
-<p class="p1"><span class="s1">–orange: #ff6b2b;</span></p>
-<p class="p1"><span class="s1">–orange2: #ff8c55;</span></p>
-<p class="p1"><span class="s1">–text: #f2eff8;</span></p>
-<p class="p1"><span class="s1">–text2: #9090aa;</span></p>
-<p class="p1"><span class="s1">–text3: #44445a;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">body {</span></p>
-<p class="p1"><span class="s1">font-family: ‘Inter’, system-ui, sans-serif;</span></p>
-<p class="p1"><span class="s1">background: var(–bg);</span></p>
-<p class="p1"><span class="s1">color: var(–text);</span></p>
-<p class="p1"><span class="s1">max-width: 430px;</span></p>
-<p class="p1"><span class="s1">margin: 0 auto;</span></p>
-<p class="p1"><span class="s1">display: flex;</span></p>
-<p class="p1"><span class="s1">flex-direction: column;</span></p>
-<p class="p1"><span class="s1">overflow: hidden;</span></p>
-<p class="p1"><span class="s1">position: fixed;</span></p>
-<p class="p1"><span class="s1">width: 100%;</span></p>
-<p class="p1"><span class="s1">top: 0; left: 0; right: 0; bottom: 0;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">/* HEADER */</span></p>
-<p class="p1"><span class="s1">#header {</span></p>
-<p class="p1"><span class="s1">padding: max(env(safe-area-inset-top), 46px) 22px 14px;</span></p>
-<p class="p1"><span class="s1">background: linear-gradient(180deg, #0e0b20 0%, var(–bg) 100%);</span></p>
-<p class="p1"><span class="s1">flex-shrink: 0;</span></p>
-<p class="p1"><span class="s1">display: flex;</span></p>
-<p class="p1"><span class="s1">align-items: flex-end;</span></p>
-<p class="p1"><span class="s1">justify-content: space-between;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">#header h1 {</span></p>
-<p class="p1"><span class="s1">font-family: ‘Syne’, sans-serif;</span></p>
-<p class="p1"><span class="s1">font-size: 28px;</span></p>
-<p class="p1"><span class="s1">font-weight: 900;</span></p>
-<p class="p1"><span class="s1">letter-spacing: -1px;</span></p>
-<p class="p1"><span class="s1">line-height: 1;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">#header h1 em { color: var(–purple); font-style: normal; }</span></p>
-<p class="p1"><span class="s1">#header .sub { font-size: 11px; color: var(–text3); margin-top: 3px; }</span></p>
-<p class="p1"><span class="s1">#header .byline { font-size: 10px; color: #2e2550; margin-top: 4px; font-style: italic; }</span></p>
-<p class="p1"><span class="s1">#header .byline b { color: #5a3fcf; font-style: normal; font-weight: 600; }</span></p>
-<p class="p1"><span class="s1">#date-chip {</span></p>
-<p class="p1"><span class="s1">background: var(–card);</span></p>
-<p class="p1"><span class="s1">border: 1px solid var(–border);</span></p>
-<p class="p1"><span class="s1">border-radius: 20px;</span></p>
-<p class="p1"><span class="s1">padding: 5px 12px;</span></p>
-<p class="p1"><span class="s1">font-size: 11px;</span></p>
-<p class="p1"><span class="s1">color: var(–text2);</span></p>
-<p class="p1"><span class="s1">font-weight: 500;</span></p>
-<p class="p1"><span class="s1">flex-shrink: 0;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">/* GOALS CARD */</span></p>
-<p class="p1"><span class="s1">#goals-section { padding: 0 22px 0; flex-shrink: 0; }</span></p>
-<p class="p1"><span class="s1">.goals-card {</span></p>
-<p class="p1"><span class="s1">background: linear-gradient(135deg, #120e2a 0%, #0e0c20 60%, #150e1e 100%);</span></p>
-<p class="p1"><span class="s1">border: 1px solid #2a2050;</span></p>
-<p class="p1"><span class="s1">border-radius: 22px;</span></p>
-<p class="p1"><span class="s1">padding: 18px 20px 16px;</span></p>
-<p class="p1"><span class="s1">position: relative;</span></p>
-<p class="p1"><span class="s1">overflow: hidden;</span></p>
-<p class="p1"><span class="s1">margin-top: 14px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.goals-card::before {</span></p>
-<p class="p1"><span class="s1">content: ‘’;</span></p>
-<p class="p1"><span class="s1">position: absolute; top: -40px; right: -40px;</span></p>
-<p class="p1"><span class="s1">width: 120px; height: 120px;</span></p>
-<p class="p1"><span class="s1">background: radial-gradient(circle, rgba(124,92,252,0.15) 0%, transparent 70%);</span></p>
-<p class="p1"><span class="s1">pointer-events: none;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.goals-card::after {</span></p>
-<p class="p1"><span class="s1">content: ‘’;</span></p>
-<p class="p1"><span class="s1">position: absolute; bottom: -30px; left: -20px;</span></p>
-<p class="p1"><span class="s1">width: 100px; height: 100px;</span></p>
-<p class="p1"><span class="s1">background: radial-gradient(circle, rgba(255,107,43,0.1) 0%, transparent 70%);</span></p>
-<p class="p1"><span class="s1">pointer-events: none;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.goals-cols { display: flex; gap: 14px; }</span></p>
-<p class="p1"><span class="s1">.goals-col { flex: 1; }</span></p>
-<p class="p1"><span class="s1">.goals-divider {</span></p>
-<p class="p1"><span class="s1">width: 1px;</span></p>
-<p class="p1"><span class="s1">background: linear-gradient(180deg, transparent, #2a2050, transparent);</span></p>
-<p class="p1"><span class="s1">margin: 0 4px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.g-label { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }</span></p>
-<p class="p1"><span class="s1">.g-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }</span></p>
-<p class="p1"><span class="s1">.g-dot.prot { background: var(–purple2); }</span></p>
-<p class="p1"><span class="s1">.g-dot.cal { background: var(–orange); }</span></p>
-<p class="p1"><span class="s1">.g-name {</span></p>
-<p class="p1"><span class="s1">font-size: 10px; font-weight: 700;</span></p>
-<p class="p1"><span class="s1">text-transform: uppercase; letter-spacing: 0.8px;</span></p>
-<p class="p1"><span class="s1">color: var(–text2);</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.g-value {</span></p>
-<p class="p1"><span class="s1">font-family: ‘Syne’, sans-serif;</span></p>
-<p class="p1"><span class="s1">font-weight: 900; font-size: 36px;</span></p>
-<p class="p1"><span class="s1">line-height: 1; letter-spacing: -1.5px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.g-value.prot { color: #c4affe; }</span></p>
-<p class="p1"><span class="s1">.g-value.cal { color: #ffaa77; }</span></p>
-<p class="p1"><span class="s1">.g-meta { display: flex; align-items: baseline; gap: 5px; margin-top: 3px; }</span></p>
-<p class="p1"><span class="s1">.g-unit { font-size: 12px; font-weight: 600; }</span></p>
-<p class="p1"><span class="s1">.g-unit.prot { color: var(–purple); }</span></p>
-<p class="p1"><span class="s1">.g-unit.cal { color: var(–orange); }</span></p>
-<p class="p1"><span class="s1">.g-goal { font-size: 11px; color: var(–text3); font-weight: 500; }</span></p>
-<p class="p1"><span class="s1">.g-bar-wrap { margin-top: 10px; }</span></p>
-<p class="p1"><span class="s1">.g-bar-bg {</span></p>
-<p class="p1"><span class="s1">height: 6px;</span></p>
-<p class="p1"><span class="s1">background: rgba(255,255,255,0.06);</span></p>
-<p class="p1"><span class="s1">border-radius: 6px; overflow: hidden;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.g-bar-fill {</span></p>
-<p class="p1"><span class="s1">height: 100%; border-radius: 6px;</span></p>
-<p class="p1"><span class="s1">transition: width 0.5s cubic-bezier(.4,0,.2,1);</span></p>
-<p class="p1"><span class="s1">position: relative;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.g-bar-fill.prot { background: linear-gradient(90deg, #6b3ff5, #a78bfa); }</span></p>
-<p class="p1"><span class="s1">.g-bar-fill.cal { background: linear-gradient(90deg, #e85010, #ff9060); }</span></p>
-<p class="p1"><span class="s1">.g-bar-fill::after {</span></p>
-<p class="p1"><span class="s1">content: ‘’;</span></p>
-<p class="p1"><span class="s1">position: absolute; right: 0; top: 0; bottom: 0;</span></p>
-<p class="p1"><span class="s1">width: 4px; background: rgba(255,255,255,0.4); border-radius: 3px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.g-pct { font-size: 10px; font-weight: 700; margin-top: 5px; }</span></p>
-<p class="p1"><span class="s1">.g-pct.prot { color: var(–purple); }</span></p>
-<p class="p1"><span class="s1">.g-pct.cal { color: var(–orange); }</span></p>
-<p class="p1"><span class="s1">#ratio-badge {</span></p>
-<p class="p1"><span class="s1">margin-top: 14px; padding: 7px 14px;</span></p>
-<p class="p1"><span class="s1">background: rgba(124,92,252,0.08);</span></p>
-<p class="p1"><span class="s1">border: 1px solid rgba(124,92,252,0.15);</span></p>
-<p class="p1"><span class="s1">border-radius: 10px;</span></p>
-<p class="p1"><span class="s1">text-align: center; font-size: 11px; color: #6a5a9a; font-weight: 500;</span></p>
-<p class="p1"><span class="s1">display: none;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">/* TABS */</span></p>
-<p class="p1"><span class="s1">#tabs { padding: 16px 22px 12px; flex-shrink: 0; }</span></p>
-<p class="p1"><span class="s1">.tab-bar {</span></p>
-<p class="p1"><span class="s1">display: flex; background: var(–card);</span></p>
-<p class="p1"><span class="s1">border: 1px solid var(–border);</span></p>
-<p class="p1"><span class="s1">border-radius: 16px; padding: 4px; gap: 3px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.tab-btn {</span></p>
-<p class="p1"><span class="s1">flex: 1; padding: 9px 2px; border: none; border-radius: 12px;</span></p>
-<p class="p1"><span class="s1">font-family: ‘Inter’, sans-serif; font-size: 11px; font-weight: 600;</span></p>
-<p class="p1"><span class="s1">cursor: pointer; transition: all 0.2s;</span></p>
-<p class="p1"><span class="s1">background: transparent; color: var(–text3); white-space: nowrap;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.tab-btn.active {</span></p>
-<p class="p1"><span class="s1">background: linear-gradient(135deg, var(–purple), var(–purple2));</span></p>
-<p class="p1"><span class="s1">color: #fff;</span></p>
-<p class="p1"><span class="s1">box-shadow: 0 2px 12px rgba(124,92,252,0.35);</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">/* CONTENT */</span></p>
-<p class="p1"><span class="s1">#content {</span></p>
-<p class="p1"><span class="s1">flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;</span></p>
-<p class="p1"><span class="s1">padding: 0 22px;</span></p>
-<p class="p1"><span class="s1">padding-bottom: calc(env(safe-area-inset-bottom) + 28px);</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">/* FAMILY PILLS */</span></p>
-<p class="p1"><span class="s1">.family-wrap { margin-bottom: 14px; }</span></p>
-<p class="p1"><span class="s1">.family-lbl {</span></p>
-<p class="p1"><span class="s1">font-size: 10px; color: var(–text3); font-weight: 700;</span></p>
-<p class="p1"><span class="s1">text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.pills-row {</span></p>
-<p class="p1"><span class="s1">display: flex; gap: 7px; overflow-x: auto;</span></p>
-<p class="p1"><span class="s1">padding-bottom: 2px; -webkit-overflow-scrolling: touch;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.pill {</span></p>
-<p class="p1"><span class="s1">flex-shrink: 0; padding: 7px 14px; border-radius: 22px;</span></p>
-<p class="p1"><span class="s1">border: 1.5px solid var(–border2); background: var(–card);</span></p>
-<p class="p1"><span class="s1">font-size: 12px; font-weight: 600; color: var(–text2);</span></p>
-<p class="p1"><span class="s1">cursor: pointer; transition: all 0.18s; white-space: nowrap;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.pill.active {</span></p>
-<p class="p1"><span class="s1">background: var(–purple); border-color: var(–purple); color: #fff;</span></p>
-<p class="p1"><span class="s1">box-shadow: 0 2px 10px rgba(124,92,252,0.3);</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">/* SEARCH */</span></p>
-<p class="p1"><span class="s1">.search-wrap { margin-bottom: 14px; position: relative; }</span></p>
-<p class="p1"><span class="s1">.search-input {</span></p>
-<p class="p1"><span class="s1">background: var(–card); border: 1.5px solid var(–border);</span></p>
-<p class="p1"><span class="s1">border-radius: 13px; color: var(–text);</span></p>
-<p class="p1"><span class="s1">font-family: ‘Inter’, sans-serif; font-size: 14px;</span></p>
-<p class="p1"><span class="s1">padding: 11px 16px 11px 40px; width: 100%;</span></p>
-<p class="p1"><span class="s1">outline: none; transition: border-color 0.2s;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.search-input:focus { border-color: var(–purple); }</span></p>
-<p class="p1"><span class="s1">.search-input::placeholder { color: var(–text3); }</span></p>
-<p class="p1"><span class="s1">.search-icon {</span></p>
-<p class="p1"><span class="s1">position: absolute; left: 14px; top: 50%;</span></p>
-<p class="p1"><span class="s1">transform: translateY(-50%); font-size: 15px; pointer-events: none;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">/* FOOD CARD */</span></p>
-<p class="p1"><span class="s1">.food-card {</span></p>
-<p class="p1"><span class="s1">background: var(–card); border: 1.5px solid var(–border);</span></p>
-<p class="p1"><span class="s1">border-radius: 16px; padding: 13px 14px; margin-bottom: 8px;</span></p>
-<p class="p1"><span class="s1">transition: border-color 0.2s, background 0.2s;</span></p>
-<p class="p1"><span class="s1">display: flex; align-items: center; gap: 11px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.food-card.active { border-color: rgba(124,92,252,0.5); background: #100e22; }</span></p>
-<p class="p1"><span class="s1">.f-emoji { font-size: 26px; flex-shrink: 0; line-height: 1; }</span></p>
-<p class="p1"><span class="s1">.f-info { flex: 1; min-width: 0; }</span></p>
-<p class="p1"><span class="s1">.f-name { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }</span></p>
-<p class="p1"><span class="s1">.f-macros { font-size: 11px; color: var(–text3); margin-top: 3px; display: flex; gap: 8px; align-items: center; }</span></p>
-<p class="p1"><span class="s1">.f-macros .p { color: #9b7dfd; font-weight: 600; }</span></p>
-<p class="p1"><span class="s1">.f-macros .c { color: #ff8c55; font-weight: 600; }</span></p>
-<p class="p1"><span class="s1">.f-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }</span></p>
-<p class="p1"><span class="s1">.gram-wrap { display: flex; align-items: center; gap: 5px; }</span></p>
-<p class="p1"><span class="s1">.gram-input {</span></p>
-<p class="p1"><span class="s1">background: var(–card2); border: 1.5px solid var(–border2); border-radius: 10px;</span></p>
-<p class="p1"><span class="s1">color: var(–text); font-size: 15px; font-family: ‘Syne’, sans-serif; font-weight: 700;</span></p>
-<p class="p1"><span class="s1">padding: 7px 8px; width: 68px; text-align: center; outline: none;</span></p>
-<p class="p1"><span class="s1">transition: border-color 0.2s;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.gram-input:focus { border-color: var(–purple); }</span></p>
-<p class="p1"><span class="s1">.gram-lbl { font-size: 11px; color: var(–text3); font-weight: 500; }</span></p>
-<p class="p1"><span class="s1">.f-calc {</span></p>
-<p class="p1"><span class="s1">font-size: 10px; font-weight: 700; color: var(–purple2);</span></p>
-<p class="p1"><span class="s1">background: rgba(124,92,252,0.1); border-radius: 6px; padding: 2px 7px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.edit-food-btn {</span></p>
-<p class="p1"><span class="s1">background: none; border: none; color: var(–text3);</span></p>
-<p class="p1"><span class="s1">font-size: 14px; cursor: pointer; padding: 2px 4px;</span></p>
-<p class="p1"><span class="s1">transition: color 0.2s; flex-shrink: 0;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.edit-food-btn:active { color: var(–purple2); }</span></p>
-<p class="p1"><span class="s1">.custom-badge {</span></p>
-<p class="p1"><span class="s1">background: rgba(124,92,252,0.12); border: 1px solid rgba(124,92,252,0.25);</span></p>
-<p class="p1"><span class="s1">border-radius: 5px; color: #9b7dfd; font-size: 9px; font-weight: 700;</span></p>
-<p class="p1"><span class="s1">padding: 1px 5px; margin-left: 5px; vertical-align: middle;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">/* EDIT MODAL */</span></p>
-<p class="p1"><span class="s1">#edit-overlay {</span></p>
-<p class="p1"><span class="s1">position: fixed; inset: 0; background: rgba(0,0,0,0.75);</span></p>
-<p class="p1"><span class="s1">z-index: 200; display: none;</span></p>
-<p class="p1"><span class="s1">align-items: flex-end; justify-content: center;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">#edit-overlay.show { display: flex; }</span></p>
-<p class="p1"><span class="s1">#edit-modal {</span></p>
-<p class="p1"><span class="s1">background: #12111f;</span></p>
-<p class="p1"><span class="s1">border: 1px solid #2a2050;</span></p>
-<p class="p1"><span class="s1">border-radius: 24px 24px 0 0;</span></p>
-<p class="p1"><span class="s1">padding: 24px 22px calc(env(safe-area-inset-bottom) + 24px);</span></p>
-<p class="p1"><span class="s1">width: 100%; max-width: 430px;</span></p>
-<p class="p1"><span class="s1">animation: slideUp 0.25s ease;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">@keyframes slideUp {</span></p>
-<p class="p1"><span class="s1">from { transform: translateY(40px); opacity: 0; }</span></p>
-<p class="p1"><span class="s1">to { transform: translateY(0); opacity: 1; }</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.modal-title {</span></p>
-<p class="p1"><span class="s1">font-family: ‘Syne’, sans-serif; font-size: 16px; font-weight: 800;</span></p>
-<p class="p1"><span class="s1">margin-bottom: 18px; display: flex; align-items: center; gap: 10px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.modal-title span { flex: 1; }</span></p>
-<p class="p1"><span class="s1">.modal-close {</span></p>
-<p class="p1"><span class="s1">background: rgba(255,255,255,0.06); border: none;</span></p>
-<p class="p1"><span class="s1">border-radius: 50%; width: 30px; height: 30px;</span></p>
-<p class="p1"><span class="s1">color: var(–text2); font-size: 16px; cursor: pointer;</span></p>
-<p class="p1"><span class="s1">display: flex; align-items: center; justify-content: center;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.modal-row { display: flex; gap: 10px; margin-bottom: 0; }</span></p>
-<p class="p1"><span class="s1">.modal-field { flex: 1; }</span></p>
-<p class="p1"><span class="s1">.m-label { font-size: 11px; color: var(–text2); font-weight: 600; margin-bottom: 6px; }</span></p>
-<p class="p1"><span class="s1">.m-input {</span></p>
-<p class="p1"><span class="s1">background: var(–card2); border: 1.5px solid var(–border2); border-radius: 12px;</span></p>
-<p class="p1"><span class="s1">color: var(–text); font-family: ‘Inter’, sans-serif; font-size: 15px; font-weight: 600;</span></p>
-<p class="p1"><span class="s1">padding: 11px 14px; width: 100%; outline: none; transition: border-color 0.2s;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.m-input:focus { border-color: var(–purple); }</span></p>
-<p class="p1"><span class="s1">.modal-save {</span></p>
-<p class="p1"><span class="s1">margin-top: 16px; width: 100%; border: none; border-radius: 14px;</span></p>
-<p class="p1"><span class="s1">color: #fff; font-family: ‘Syne’, sans-serif; font-size: 16px; font-weight: 800;</span></p>
-<p class="p1"><span class="s1">padding: 14px; cursor: pointer;</span></p>
-<p class="p1"><span class="s1">background: linear-gradient(135deg, #6b3ff5, #9b6dff);</span></p>
-<p class="p1"><span class="s1">box-shadow: 0 4px 20px rgba(107,63,245,0.35);</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">/* EMPTY */</span></p>
-<p class="p1"><span class="s1">.empty { text-align: center; padding: 60px 20px; color: var(–text3); }</span></p>
-<p class="p1"><span class="s1">.empty .e-icon { font-size: 48px; margin-bottom: 12px; }</span></p>
-<p class="p1"><span class="s1">.empty h3 { font-family: ‘Syne’, sans-serif; font-size: 17px; font-weight: 800; color: #333; margin-bottom: 6px; }</span></p>
-<p class="p1"><span class="s1">.empty p { font-size: 13px; }</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">/* SUMMARY */</span></p>
-<p class="p1"><span class="s1">.cat-row { display: flex; align-items: center; gap: 8px; margin: 18px 0 9px; }</span></p>
-<p class="p1"><span class="s1">.cat-emo { font-size: 16px; }</span></p>
-<p class="p1"><span class="s1">.cat-ttl {</span></p>
-<p class="p1"><span class="s1">font-family: ‘Syne’, sans-serif; font-size: 11px; font-weight: 800;</span></p>
-<p class="p1"><span class="s1">text-transform: uppercase; letter-spacing: 1px; color: var(–text2); flex: 1;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.sum-card {</span></p>
-<p class="p1"><span class="s1">background: var(–card); border: 1.5px solid var(–border); border-radius: 16px;</span></p>
-<p class="p1"><span class="s1">padding: 12px 14px; margin-bottom: 8px;</span></p>
-<p class="p1"><span class="s1">display: flex; align-items: center; gap: 11px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.s-macros { text-align: right; flex-shrink: 0; }</span></p>
-<p class="p1"><span class="s1">.s-prot { color: #c4affe; font-weight: 700; font-size: 15px; font-family: ‘Syne’, sans-serif; }</span></p>
-<p class="p1"><span class="s1">.s-cal { color: #ffaa77; font-size: 11px; font-weight: 600; margin-top: 1px; }</span></p>
-<p class="p1"><span class="s1">.s-g { font-size: 11px; color: var(–text3); margin-top: 2px; }</span></p>
-<p class="p1"><span class="s1">.rm-btn {</span></p>
-<p class="p1"><span class="s1">background: rgba(255,70,70,0.1); border: 1px solid rgba(255,70,70,0.15);</span></p>
-<p class="p1"><span class="s1">border-radius: 8px; color: #ff6060; cursor: pointer;</span></p>
-<p class="p1"><span class="s1">font-size: 12px; padding: 6px 10px; flex-shrink: 0; transition: background 0.2s;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.rm-btn:active { background: rgba(255,70,70,0.2); }</span></p>
-<p class="p1"><span class="s1">.total-card {</span></p>
-<p class="p1"><span class="s1">background: linear-gradient(135deg, #120e2a, #0e0c20);</span></p>
-<p class="p1"><span class="s1">border: 1px solid #2a2050; border-radius: 16px;</span></p>
-<p class="p1"><span class="s1">padding: 16px 18px; margin-top: 8px;</span></p>
-<p class="p1"><span class="s1">display: flex; justify-content: space-between; align-items: center;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.total-lbl { font-family: ‘Syne’, sans-serif; font-weight: 900; font-size: 16px; }</span></p>
-<p class="p1"><span class="s1">.total-nums { display: flex; gap: 20px; }</span></p>
-<p class="p1"><span class="s1">.tn { text-align: right; }</span></p>
-<p class="p1"><span class="s1">.tn .v { font-family: ‘Syne’, sans-serif; font-weight: 900; font-size: 22px; }</span></p>
-<p class="p1"><span class="s1">.tn .l { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 1px; }</span></p>
-<p class="p1"><span class="s1">.reset-btn {</span></p>
-<p class="p1"><span class="s1">margin-top: 12px; width: 100%; background: transparent;</span></p>
-<p class="p1"><span class="s1">border: 1.5px solid var(–border2); border-radius: 14px;</span></p>
-<p class="p1"><span class="s1">color: var(–text3); font-family: ‘Inter’, sans-serif;</span></p>
-<p class="p1"><span class="s1">font-size: 13px; font-weight: 600; padding: 12px; cursor: pointer;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.reset-btn:active { border-color: #ff6060; color: #ff6060; }</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">/* ADD */</span></p>
-<p class="p1"><span class="s1">.add-section { margin-bottom: 20px; }</span></p>
-<p class="p1"><span class="s1">.sec-title {</span></p>
-<p class="p1"><span class="s1">font-family: ‘Syne’, sans-serif; font-size: 12px; font-weight: 800;</span></p>
-<p class="p1"><span class="s1">text-transform: uppercase; letter-spacing: 1px; color: var(–text2); margin-bottom: 13px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.f-label { font-size: 11px; color: var(–text2); font-weight: 600; margin-bottom: 5px; }</span></p>
-<p class="p1"><span class="s1">.f-input {</span></p>
-<p class="p1"><span class="s1">background: var(–card); border: 1.5px solid var(–border); border-radius: 12px;</span></p>
-<p class="p1"><span class="s1">color: var(–text); font-family: ‘Inter’, sans-serif; font-size: 14px;</span></p>
-<p class="p1"><span class="s1">padding: 11px 14px; width: 100%; outline: none;</span></p>
-<p class="p1"><span class="s1">transition: border-color 0.2s; margin-bottom: 11px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.f-input:focus { border-color: var(–purple); }</span></p>
-<p class="p1"><span class="s1">.f-input::placeholder { color: var(–text3); }</span></p>
-<p class="p1"><span class="s1">.frow { display: flex; gap: 10px; }</span></p>
-<p class="p1"><span class="s1">.frow .fw { flex: 1; }</span></p>
-<p class="p1"><span class="s1">.f-select {</span></p>
-<p class="p1"><span class="s1">background: var(–card); border: 1.5px solid var(–border); border-radius: 12px;</span></p>
-<p class="p1"><span class="s1">color: var(–text); font-family: ‘Inter’, sans-serif; font-size: 14px;</span></p>
-<p class="p1"><span class="s1">padding: 11px 14px; width: 100%; outline: none;</span></p>
-<p class="p1"><span class="s1">margin-bottom: 11px; -webkit-appearance: none;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.cta-btn {</span></p>
-<p class="p1"><span class="s1">width: 100%; border: none; border-radius: 14px; color: #fff;</span></p>
-<p class="p1"><span class="s1">font-family: ‘Syne’, sans-serif; font-size: 16px; font-weight: 800;</span></p>
-<p class="p1"><span class="s1">padding: 14px; cursor: pointer;</span></p>
-<p class="p1"><span class="s1">background: linear-gradient(135deg, #6b3ff5, #9b6dff);</span></p>
-<p class="p1"><span class="s1">box-shadow: 0 4px 20px rgba(107,63,245,0.35);</span></p>
-<p class="p1"><span class="s1">transition: opacity 0.2s;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.cta-btn:active { opacity: 0.85; }</span></p>
-<p class="p1"><span class="s1">.custom-item {</span></p>
-<p class="p1"><span class="s1">background: var(–card); border: 1.5px solid var(–border); border-radius: 14px;</span></p>
-<p class="p1"><span class="s1">padding: 12px 14px; margin-bottom: 8px;</span></p>
-<p class="p1"><span class="s1">display: flex; align-items: center; gap: 10px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">/* SETTINGS */</span></p>
-<p class="p1"><span class="s1">.settings-card {</span></p>
-<p class="p1"><span class="s1">background: var(–card); border: 1.5px solid var(–border);</span></p>
-<p class="p1"><span class="s1">border-radius: 18px; overflow: hidden; margin-bottom: 6px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.settings-row {</span></p>
-<p class="p1"><span class="s1">display: flex; align-items: center; gap: 13px; padding: 15px 16px;</span></p>
-<p class="p1"><span class="s1">border-bottom: 1px solid var(–border);</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.settings-row:last-child { border-bottom: none; }</span></p>
-<p class="p1"><span class="s1">.s-icon { font-size: 22px; width: 32px; text-align: center; flex-shrink: 0; }</span></p>
-<p class="p1"><span class="s1">.s-info { flex: 1; }</span></p>
-<p class="p1"><span class="s1">.s-lbl { font-size: 14px; font-weight: 600; }</span></p>
-<p class="p1"><span class="s1">.s-desc { font-size: 11px; color: var(–text3); margin-top: 1px; }</span></p>
-<p class="p1"><span class="s1">.s-input {</span></p>
-<p class="p1"><span class="s1">background: var(–card2); border: 1.5px solid var(–border2); border-radius: 10px;</span></p>
-<p class="p1"><span class="s1">color: var(–text); font-family: ‘Syne’, sans-serif; font-size: 15px; font-weight: 700;</span></p>
-<p class="p1"><span class="s1">padding: 8px 10px; width: 82px; text-align: center; outline: none;</span></p>
-<p class="p1"><span class="s1">transition: border-color 0.2s;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.s-input:focus { border-color: var(–purple); }</span></p>
-<p class="p1"><span class="s1">.s-unit { font-size: 11px; color: var(–text3); margin-left: 4px; flex-shrink: 0; }</span></p>
-<p class="p1"><span class="s1">.about-box {</span></p>
-<p class="p1"><span class="s1">text-align: center; padding: 22px 16px;</span></p>
-<p class="p1"><span class="s1">color: var(–text3); font-size: 11px; line-height: 2;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.about-box b { color: #5a3fcf; font-style: italic; }</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">/* TOAST */</span></p>
-<p class="p1"><span class="s1">.toast {</span></p>
-<p class="p1"><span class="s1">position: fixed; bottom: 80px; left: 50%;</span></p>
-<p class="p1"><span class="s1">transform: translateX(-50%) translateY(16px);</span></p>
-<p class="p1"><span class="s1">background: #0f2a18; border: 1px solid #1e5a30; border-radius: 12px;</span></p>
-<p class="p1"><span class="s1">color: #4de88a; font-size: 13px; font-weight: 600; padding: 10px 20px;</span></p>
-<p class="p1"><span class="s1">opacity: 0; transition: all 0.3s; pointer-events: none; white-space: nowrap; z-index: 999;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">@keyframes up { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }</span></p>
-<p class="p1"><span class="s1">.fi { animation: up 0.22s ease forwards; }</span></p>
-<p class="p1"><span class="s1">&lt;/style&gt;</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
-<p class="p1"><span class="s1">&lt;body&gt;</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">&lt;div id="header"&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;h1&gt;ProTrack &lt;em&gt;&amp;#9889;&lt;/em&gt;&lt;/h1&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;div class="sub"&gt;Suivi proteines &amp;amp; calories&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;div class="byline"&gt;by &lt;b&gt;Tom Noel&lt;/b&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;div id="date-chip"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">&lt;div id="goals-section"&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;div class="goals-card"&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;div class="goals-cols"&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="goals-col"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="g-label"&gt;&lt;div class="g-dot prot"&gt;&lt;/div&gt;&lt;span class="g-name"&gt;Proteines&lt;/span&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="g-value prot" id="gv-prot"&gt;0&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="g-meta"&gt;</span></p>
-<p class="p1"><span class="s1">          &lt;span class="g-unit prot"&gt;g&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1">          &lt;span class="g-goal"&gt;/ &lt;span id="ggoal-prot"&gt;150&lt;/span&gt;g&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="g-bar-wrap"&gt;</span></p>
-<p class="p1"><span class="s1">          &lt;div class="g-bar-bg"&gt;&lt;div class="g-bar-fill prot" id="bar-prot" style="width:0%"&gt;&lt;/div&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">          &lt;div class="g-pct prot" id="pct-prot"&gt;0%&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="goals-divider"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="goals-col"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="g-label"&gt;&lt;div class="g-dot cal"&gt;&lt;/div&gt;&lt;span class="g-name"&gt;Calories&lt;/span&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="g-value cal" id="gv-cal"&gt;0&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="g-meta"&gt;</span></p>
-<p class="p1"><span class="s1">          &lt;span class="g-unit cal"&gt;kcal&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1">          &lt;span class="g-goal"&gt;/ &lt;span id="ggoal-cal"&gt;1800&lt;/span&gt;&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="g-bar-wrap"&gt;</span></p>
-<p class="p1"><span class="s1">          &lt;div class="g-bar-bg"&gt;&lt;div class="g-bar-fill cal" id="bar-cal" style="width:0%"&gt;&lt;/div&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">          &lt;div class="g-pct cal" id="pct-cal"&gt;0%&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;div id="ratio-badge"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">&lt;div id="tabs"&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;div class="tab-bar"&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;button class="tab-btn active" onclick="switchTab('foods')"&gt;&amp;#127805; Aliments&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;button class="tab-btn"        onclick="switchTab('summary')"&gt;&amp;#128203; Recap&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;button class="tab-btn"        onclick="switchTab('add')"&gt;&amp;#43; Ajouter&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;button class="tab-btn"        onclick="switchTab('settings')"&gt;&amp;#9881; Reglages&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">&lt;div id="content"&gt;&lt;/div&gt;</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">&lt;!-- EDIT MODAL --&gt;</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">&lt;div id="edit-overlay" onclick="closeEdit(event)"&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;div id="edit-modal"&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;div class="modal-title"&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;span id="edit-title"&gt;Modifier l'aliment&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;button class="modal-close" onclick="closeEditBtn()"&gt;&amp;#10005;&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;div class="modal-row"&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="modal-field"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="m-label"&gt;Proteines (g/100g)&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;input class="m-input" id="edit-prot" type="number" min="0" max="100" placeholder="0"&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;div class="modal-field"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="m-label"&gt;Calories (/100g)&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;input class="m-input" id="edit-cal" type="number" min="0" placeholder="0"&gt;</span></p>
-<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;button class="modal-save" onclick="saveEdit()"&gt;Enregistrer&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">  &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">&lt;div class="toast" id="toast"&gt;&lt;/div&gt;</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">&lt;script&gt;</span></p>
-<p class="p1"><span class="s1">var goals = { prot: 150, cal: 1800 };</span></p>
-<p class="p1"><span class="s1">var selected = {};</span></p>
-<p class="p1"><span class="s1">var tab = 'foods';</span></p>
-<p class="p1"><span class="s1">var search = '';</span></p>
-<p class="p1"><span class="s1">var fam = 'all';</span></p>
-<p class="p1"><span class="s1">var nextId = 100;</span></p>
-<p class="p1"><span class="s1">var editingId = null;</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">var CATS = [</span></p>
-<p class="p1"><span class="s1">  { id: 'viande',      label: 'Volailles &amp; Viandes', emoji: '&amp;#129385;' },</span></p>
-<p class="p1"><span class="s1">  { id: 'poisson',     label: 'Poissons &amp; Crustaces', emoji: '&amp;#128031;' },</span></p>
-<p class="p1"><span class="s1">  { id: 'supplements', label: 'Supplements',           emoji: '&amp;#129379;' },</span></p>
-<p class="p1"><span class="s1">  { id: 'laitier',     label: 'Produits Laitiers',     emoji: '&amp;#129371;' },</span></p>
-<p class="p1"><span class="s1">  { id: 'vegetal',     label: 'Sources Vegetales',     emoji: '&amp;#127807;' },</span></p>
-<p class="p1"><span class="s1">  { id: 'custom',      label: 'Mes Aliments',          emoji: '&amp;#11088;' },</span></p>
-<p class="p1"><span class="s1">];</span></p>
-<p class="p2"><span class="s2"></span><br></p>
-<p class="p1"><span class="s1">var FOODS = [</span></p>
-<p class="p1"><span class="s1">  { id:1,  cat:'viande',      name:'Blanc de dinde',         emoji:'&amp;#129427;', cal:104, prot:22 },</span></p>
-<p class="p1"><span class="s1">  { id:2,  cat:'viande',      name:'Blanc de poulet',        emoji:'&amp;#127831;', cal:110, prot:23 },</span></p>
-<p class="p1"><span class="s1">  { id:3,  cat:'viande',      name:'Boeuf hache 5% MG',      emoji:'&amp;#128004;', cal:137, prot:21 },</span></p>
-<p class="p1"><span class="s1">  { id:4,  cat:'viande',      name:'Bison / Gibier',         emoji:'&amp;#129470;', cal:109, prot:22 },</span></p>
-<p class="p1"><span class="s1">  { id:5,  cat:'viande',      name:'Jambon dinde / poulet',  emoji:'&amp;#129385;', cal:100, prot:18 },</span></p>
-<p class="p1"><span class="s1">  { id:6,  cat:'viande',      name:'Jambon porc degraisse',  emoji:'&amp;#128055;', cal:107, prot:18 },</span></p>
-<p class="p1"><span class="s1">  { id:7,  cat:'viande',      name:'Viande des Grisons',     emoji:'&amp;#129411;', cal:145, prot:28 },</span></p>
-<p class="p1"><span class="s1">  { id:8,  cat:'viande',      name:'Bacon de dinde',         emoji:'&amp;#129411;', cal:120, prot:17 },</span></p>
-<p class="p1"><span class="s1">  { id:9,  cat:'viande',      name:'Escalope de veau',       emoji:'&amp;#128004;', cal:105, prot:21 },</span></p>
-<p class="p1"><span class="s1">  { id:10, cat:'viande',      name:'Roti de boeuf',          emoji:'&amp;#129385;', cal:140, prot:26 },</span></p>
-<p class="p1"><span class="s1">  { id:11, cat:'viande',      name:'Coeur de boeuf',         emoji:'&amp;#10084;',  cal:112, prot:17 },</span></p>
-<p class="p1"><span class="s1">  { id:12, cat:'viande',      name:'Filet de porc mignon',   emoji:'&amp;#128055;', cal:108, prot:22 },</span></p>
-<p class="p1"><span class="s1">  { id:13, cat:'poisson',     name:'Crevettes / Gambas',     emoji:'&amp;#129424;', cal:85,  prot:18 },</span></p>
-<p class="p1"><span class="s1">  { id:14, cat:'poisson',     name:'Cabillaud / Colin',      emoji:'&amp;#128031;', cal:82,  prot:18 },</span></p>
-<p class="p1"><span class="s1">  { id:15, cat:'poisson',     name:'Thon au naturel',        emoji:'&amp;#128033;', cal:116, prot:26 },</span></p>
-<p class="p1"><span class="s1">  { id:16, cat:'poisson',     name:'Noix de Saint-Jacques',  emoji:'&amp;#128026;', cal:88,  prot:17 },</span></p>
-<p class="p1"><span class="s1">  { id:17, cat:'poisson',     name:'Sole / Limande',         emoji:'&amp;#128032;', cal:79,  prot:16 },</span></p>
-<p class="p1"><span class="s1">  { id:18, cat:'poisson',     name:'Mousseline de crabe',    emoji:'&amp;#129408;</span></p>
-<p class="p4"><span class="s2">…</span></p>
-</body>
-</html>
+
+<div id="header">
+  <div>
+    <h1>ProTrack <em>&#9889;</em></h1>
+    <div class="sub">Suivi proteines &amp; calories</div>
+    <div class="byline">by <b>Tom Noel</b></div>
+  </div>
+  <div id="date-chip"></div>
+</div>
+
+<div id="goals-section">
+  <div class="goals-card">
+    <div class="goals-cols">
+      <div class="goals-col">
+        <div class="g-label"><div class="g-dot prot"></div><span class="g-name">Proteines</span></div>
+        <div class="g-value prot" id="gv-prot">0</div>
+        <div class="g-meta">
+          <span class="g-unit prot">g</span>
+          <span class="g-goal">/ <span id="ggoal-prot">150</span>g</span>
+        </div>
+        <div class="g-bar-wrap">
+          <div class="g-bar-bg"><div class="g-bar-fill prot" id="bar-prot" style="width:0%"></div></div>
+          <div class="g-pct prot" id="pct-prot">0%</div>
+        </div>
+      </div>
+      <div class="goals-divider"></div>
+      <div class="goals-col">
+        <div class="g-label"><div class="g-dot cal"></div><span class="g-name">Calories</span></div>
+        <div class="g-value cal" id="gv-cal">0</div>
+        <div class="g-meta">
+          <span class="g-unit cal">kcal</span>
+          <span class="g-goal">/ <span id="ggoal-cal">1800</span></span>
+        </div>
+        <div class="g-bar-wrap">
+          <div class="g-bar-bg"><div class="g-bar-fill cal" id="bar-cal" style="width:0%"></div></div>
+          <div class="g-pct cal" id="pct-cal">0%</div>
+        </div>
+      </div>
+    </div>
+    <div id="ratio-badge"></div>
+  </div>
+</div>
+
+<div id="tabs">
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('foods')">&#127805; Aliments</button>
+    <button class="tab-btn"        onclick="switchTab('summary')">&#128203; Recap</button>
+    <button class="tab-btn"        onclick="switchTab('add')">&#43; Ajouter</button>
+    <button class="tab-btn"        onclick="switchTab('settings')">&#9881; Reglages</button>
+  </div>
+</div>
+
+<div id="content"></div>
+
+<!-- EDIT MODAL -->
+
+<div id="edit-overlay" onclick="closeEdit(event)">
+  <div id="edit-modal">
+    <div class="modal-title">
+      <span id="edit-title">Modifier l'aliment</span>
+      <button class="modal-close" onclick="closeEditBtn()">&#10005;</button>
+    </div>
+    <div class="modal-row">
+      <div class="modal-field">
+        <div class="m-label">Proteines (g/100g)</div>
+        <input class="m-input" id="edit-prot" type="number" min="0" max="100" placeholder="0">
+      </div>
+      <div class="modal-field">
+        <div class="m-label">Calories (/100g)</div>
+        <input class="m-input" id="edit-cal" type="number" min="0" placeholder="0">
+      </div>
+    </div>
+    <button class="modal-save" onclick="saveEdit()">Enregistrer</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var goals = { prot: 150, cal: 1800 };
+var selected = {};
+var tab = 'foods';
+var search = '';
+var fam = 'all';
+var nextId = 100;
+var editingId = null;
+
+var CATS = [
+  { id: 'viande',      label: 'Volailles & Viandes', emoji: '&#129385;' },
+  { id: 'poisson',     label: 'Poissons & Crustaces', emoji: '&#128031;' },
+  { id: 'supplements', label: 'Supplements',           emoji: '&#129379;' },
+  { id: 'laitier',     label: 'Produits Laitiers',     emoji: '&#129371;' },
+  { id: 'vegetal',     label: 'Sources Vegetales',     emoji: '&#127807;' },
+  { id: 'custom',      label: 'Mes Aliments',          emoji: '&#11088;' },
+];
+
+var FOODS = [
+  { id:1,  cat:'viande',      name:'Blanc de dinde',         emoji:'&#129427;', cal:104, prot:22 },
+  { id:2,  cat:'viande',      name:'Blanc de poulet',        emoji:'&#127831;', cal:110, prot:23 },
+  { id:3,  cat:'viande',      name:'Boeuf hache 5% MG',      emoji:'&#128004;', cal:137, prot:21 },
+  { id:4,  cat:'viande',      name:'Bison / Gibier',         emoji:'&#129470;', cal:109, prot:22 },
+  { id:5,  cat:'viande',      name:'Jambon dinde / poulet',  emoji:'&#129385;', cal:100, prot:18 },
+  { id:6,  cat:'viande',      name:'Jambon porc degraisse',  emoji:'&#128055;', cal:107, prot:18 },
+  { id:7,  cat:'viande',      name:'Viande des Grisons',     emoji:'&#129411;', cal:145, prot:28 },
+  { id:8,  cat:'viande',      name:'Bacon de dinde',         emoji:'&#129411;', cal:120, prot:17 },
+  { id:9,  cat:'viande',      name:'Escalope de veau',       emoji:'&#128004;', cal:105, prot:21 },
+  { id:10, cat:'viande',      name:'Roti de boeuf',          emoji:'&#129385;', cal:140, prot:26 },
+  { id:11, cat:'viande',      name:'Coeur de boeuf',         emoji:'&#10084;',  cal:112, prot:17 },
+  { id:12, cat:'viande',      name:'Filet de porc mignon',   emoji:'&#128055;', cal:108, prot:22 },
+  { id:13, cat:'poisson',     name:'Crevettes / Gambas',     emoji:'&#129424;', cal:85,  prot:18 },
+  { id:14, cat:'poisson',     name:'Cabillaud / Colin',      emoji:'&#128031;', cal:82,  prot:18 },
+  { id:15, cat:'poisson',     name:'Thon au naturel',        emoji:'&#128033;', cal:116, prot:26 },
+  { id:16, cat:'poisson',     name:'Noix de Saint-Jacques',  emoji:'&#128026;', cal:88,  prot:17 },
+  { id:17, cat:'poisson',     name:'Sole / Limande',         emoji:'&#128032;', cal:79,  prot:16 },
+  { id:18, cat:'poisson',     name:'Mousseline de crabe',    emoji:'&#129408;
+…
