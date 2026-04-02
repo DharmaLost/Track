@@ -138,7 +138,7 @@ body {
   font-family: 'Syne', sans-serif;
   font-weight: 900;
   font-size: 38px;
-  letter-spacing: -1.5px;
+  letter-spacing: 0px;
   line-height: 1;
 }
 .g-value.prot { color: #d8ccff; text-shadow: 0 1px 16px rgba(155,125,253,0.4); }
@@ -743,35 +743,39 @@ function totals() {
 function updateUI() {
   var t = totals();
   document.getElementById('gv-prot').textContent = t.prot;
-  document.getElementById('gv-cal').textContent = t.cal;
-  document.getElementById('ggoal-prot').textContent = goals.prot;
-  document.getElementById('ggoal-cal').textContent = goals.cal;
-  var pp = Math.min((t.prot / goals.prot) * 100, 100);
-  var cp = Math.min((t.cal / goals.cal) * 100, 100);
+  document.getElementById('gv-cal').textContent  = t.cal;
+  document.getElementById('ggoal-prot').textContent = parseFloat(goals.prot) || 150;
+  document.getElementById('ggoal-cal').textContent  = parseFloat(goals.cal)  || 1800;
+  var pp = protGoal > 0 ? Math.min((t.prot / protGoal) * 100, 100) : 0;
+  var cp = calGoal  > 0 ? Math.min((t.cal  / calGoal)  * 100, 100) : 0;
   document.getElementById('bar-prot').style.width = pp + '%';
-  document.getElementById('bar-cal').style.width = cp + '%';
+  document.getElementById('bar-cal').style.width  = cp + '%';
   document.getElementById('pct-prot').textContent = Math.round(pp) + '%';
-  document.getElementById('pct-cal').textContent = Math.round(cp) + '%';
+  document.getElementById('pct-cal').textContent  = Math.round(cp) + '%';
   // Fat goal
-  // Fat
-  document.getElementById('gv-fat').textContent = t.fat;
-  document.getElementById('ggoal-fat').textContent = goals.fat;
-  var fp2 = Math.min((t.fat / goals.fat) * 100, 100);
-  document.getElementById('bar-fat').style.width = fp2 + '%';
-  document.getElementById('pct-fat').textContent = Math.round(fp2) + '%';
-  // Carb
-  document.getElementById('gv-carb').textContent = t.carb;
-  document.getElementById('ggoal-carb').textContent = goals.carb;
-  var cp2 = Math.min((t.carb / goals.carb) * 100, 100);
-  document.getElementById('bar-carb').style.width = cp2 + '%';
-  document.getElementById('pct-carb').textContent = Math.round(cp2) + '%';
+  // Fat - safe parse to avoid NaN
+  var fatGoal  = parseFloat(goals.fat)  || 60;
+  var carbGoal = parseFloat(goals.carb) || 150;
+  var protGoal = parseFloat(goals.prot) || 150;
+  var calGoal  = parseFloat(goals.cal)  || 1800;
+  document.getElementById('gv-fat').textContent  = t.fat;
+  document.getElementById('ggoal-fat').textContent = fatGoal;
+  var fp2 = fatGoal  > 0 ? Math.min((t.fat  / fatGoal)  * 100, 100) : 0;
+  document.getElementById('bar-fat').style.width   = fp2 + '%';
+  document.getElementById('pct-fat').textContent   = Math.round(fp2) + '%';
+  // Carb - safe parse
+  document.getElementById('gv-carb').textContent  = t.carb;
+  document.getElementById('ggoal-carb').textContent = carbGoal;
+  var cp2 = carbGoal > 0 ? Math.min((t.carb / carbGoal) * 100, 100) : 0;
+  document.getElementById('bar-carb').style.width  = cp2 + '%';
+  document.getElementById('pct-carb').textContent  = Math.round(cp2) + '%';
   // Mode badge
   var mb = document.getElementById('mode-badge');
   if (t.cal > 50) {
     mb.style.display = 'inline-block';
-    var carbKcal = t.carb * 4;
-    var fatKcal  = t.fat  * 9;
-    var carbRatio = carbKcal / (carbKcal + fatKcal + 1);
+    var carbKcal = (t.carb || 0) * 4;
+    var fatKcal  = (t.fat  || 0) * 9;
+    var carbRatio = (carbKcal + fatKcal) > 0 ? carbKcal / (carbKcal + fatKcal) : 0;
     if (carbRatio < 0.25)      { mb.style.background='rgba(77,232,160,0.15)'; mb.style.color='#4de8a0'; mb.textContent='Mode Seche'; }
     else if (carbRatio < 0.55) { mb.style.background='rgba(96,200,255,0.15)'; mb.style.color='#60c8ff'; mb.textContent='Equilibre'; }
     else                       { mb.style.background='rgba(255,180,60,0.15)'; mb.style.color='#ffb43c'; mb.textContent='Mode Performance'; }
@@ -792,48 +796,54 @@ function updateUI() {
     var pPct = Math.round((t.prot*4/t.cal)*100);
     var fPct = Math.round((t.fat*9/t.cal)*100);
     rb.style.display = 'block';
-    var cPct = Math.round((t.carb*4/t.cal)*100); rb.textContent = 'Prot ' + pPct + '% | Gluc ' + cPct + '% | Lip ' + fPct + '% des kcal';
+    var cPct = t.cal > 0 ? Math.round(((t.carb||0)*4/t.cal)*100) : 0; rb.textContent = 'Prot ' + pPct + '% | Gluc ' + cPct + '% | Lip ' + fPct + '% des kcal';
   } else { rb.style.display = 'none'; }
   saveDayToHistory();
 }
 
+
+
+
+
 // ── SCROLL COLLAPSE ──
-function toggleTop() {
-  topCollapsed = !topCollapsed;
-  var ta = document.getElementById('top-area');
+function toggleTop(forceCollapse) {
+  var ta   = document.getElementById('top-area');
   var chip = document.getElementById('scroll-chip');
+  topCollapsed = (typeof forceCollapse === 'boolean') ? forceCollapse : !topCollapsed;
   if (topCollapsed) {
     ta.classList.add('collapsed');
     chip.classList.add('visible');
-    chip.textContent = 'ProTrack ⚡ afficher';
   } else {
     ta.classList.remove('collapsed');
     chip.classList.remove('visible');
   }
 }
 
-// Auto-collapse on scroll down in foods tab
-document.addEventListener('DOMContentLoaded', function() {
+function initScrollLogic() {
   var contentEl = document.getElementById('content');
-  var lastScroll = 0;
   contentEl.addEventListener('scroll', function() {
-    if (tab !== 'foods') return;
-    var cur = contentEl.scrollTop;
-    if (cur > 60 && cur > lastScroll && !topCollapsed) {
-      toggleTop();
-    } else if (cur < 20 && topCollapsed) {
-      toggleTop();
+    // Only auto-collapse on foods and summary tabs
+    if (tab !== 'foods' && tab !== 'summary') return;
+    // Only collapse if there is enough content to scroll (min 150px surplus)
+    var isScrollable = contentEl.scrollHeight > contentEl.clientHeight + 150;
+    if (!isScrollable) {
+      if (topCollapsed) toggleTop(false);
+      return;
     }
-    lastScroll = cur;
+    if (contentEl.scrollTop > 80 && !topCollapsed) {
+      toggleTop(true);
+    } else if (contentEl.scrollTop < 20 && topCollapsed) {
+      toggleTop(false);
+    }
   });
-});
+}
 
 // ── TABS ──
 function switchTab(t) {
   tab = t;
   search = '';
   // Show top area again when switching tabs
-  if (topCollapsed) toggleTop();
+  if (topCollapsed) toggleTop(false);
   document.querySelectorAll('.tab-btn').forEach(function(b, i) {
     b.classList.toggle('active', ['foods','summary','history','add','settings'][i] === t);
   });
@@ -1121,7 +1131,7 @@ function toast(msg) {
   setTimeout(function() { t.classList.remove('show'); }, 2500);
 }
 
-load(); updateUI(); render();
+load(); updateUI(); render(); initScrollLogic();
 </script>
 </body>
 </html>
