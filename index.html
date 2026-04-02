@@ -347,6 +347,18 @@ body {
 .about-box { text-align: center; padding: 24px 16px; color: var(--text3); font-size: 11px; line-height: 2.2; }
 .about-box b { color: #9a78ef; font-style: italic; }
 
+.fat-val { font-weight: 600; font-size: 10.5px; }
+.carb-val { font-size: 10.5px; color: #60c8ff; font-weight: 600; }
+.fat-red-card { border-color: rgba(255,80,80,0.35) !important; }
+.fat-red-card .f-name::after { content: ' ⚠️'; font-size: 11px; }
+.fat-g  { color: #4de8a0; }
+.fat-o  { color: #ffaa44; }
+.fat-r  { color: #ff6060; }
+.fat-grade-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; display: inline-block; margin-right: 3px; }
+.hist-macro-label.f { color: #4de8a0; }
+.hist-macro-val.f { color: #90e8c0; }
+.hist-bar-fill.fat { background: linear-gradient(90deg, #1a8a60, #4de8a0); }
+.hist-bar-fill.carb { background: linear-gradient(90deg, #1060a0, #60c8ff); }
 /* TOAST */
 .toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(16px); background: #0e2820; border: 1px solid #1e6040; border-radius: 14px; color: #5af0a0; font-size: 13px; font-weight: 600; padding: 11px 22px; opacity: 0; transition: all 0.3s; pointer-events: none; white-space: nowrap; z-index: 999; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -395,6 +407,36 @@ body {
         </div>
       </div>
       <div id="ratio-badge"></div>
+    <!-- MIX ENERGETIQUE -->
+    <div style="margin-top:13px;padding-top:11px;border-top:1px solid rgba(255,255,255,0.07)">
+      <div style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:9px;display:flex;align-items:center;gap:6px">
+        <span>Mix energetique</span>
+        <div id="mode-badge" style="display:none;padding:2px 8px;border-radius:8px;font-size:9px;font-weight:800;letter-spacing:0.5px"></div>
+      </div>
+      <!-- Lipides row -->
+      <div style="display:flex;align-items:center;gap:7px;margin-bottom:7px">
+        <div style="width:7px;height:7px;border-radius:50%;background:#4de8a0;flex-shrink:0"></div>
+        <span style="font-size:10px;font-weight:700;color:var(--text2);width:46px">Lipides</span>
+        <div style="flex:1;height:5px;background:rgba(255,255,255,0.07);border-radius:5px;overflow:hidden">
+          <div id="bar-fat" style="height:100%;border-radius:5px;background:linear-gradient(90deg,#1a7a50,#4de8a0);transition:width 0.5s ease;width:0%"></div>
+        </div>
+        <span id="gv-fat" style="font-family:'Syne',sans-serif;font-weight:900;font-size:16px;color:#90e8c0;min-width:36px;text-align:right;letter-spacing:-0.5px">0</span>
+        <span style="font-size:10px;color:var(--text3);width:42px">/ <span id="ggoal-fat">60</span>g</span>
+        <span id="pct-fat" style="font-size:10px;font-weight:800;color:#4de8a0;min-width:28px;text-align:right">0%</span>
+      </div>
+      <!-- Glucides row -->
+      <div style="display:flex;align-items:center;gap:7px">
+        <div style="width:7px;height:7px;border-radius:50%;background:#60c8ff;flex-shrink:0"></div>
+        <span style="font-size:10px;font-weight:700;color:var(--text2);width:46px">Glucides</span>
+        <div style="flex:1;height:5px;background:rgba(255,255,255,0.07);border-radius:5px;overflow:hidden">
+          <div id="bar-carb" style="height:100%;border-radius:5px;background:linear-gradient(90deg,#1060a0,#60c8ff);transition:width 0.5s ease;width:0%"></div>
+        </div>
+        <span id="gv-carb" style="font-family:'Syne',sans-serif;font-weight:900;font-size:16px;color:#a0e0ff;min-width:36px;text-align:right;letter-spacing:-0.5px">0</span>
+        <span style="font-size:10px;color:var(--text3);width:42px">/ <span id="ggoal-carb">150</span>g</span>
+        <span id="pct-carb" style="font-size:10px;font-weight:800;color:#60c8ff;min-width:28px;text-align:right">0%</span>
+      </div>
+      <div id="fat-quality-info" style="margin-top:8px;font-size:10px;color:#3a7a60;text-align:center;display:none"></div>
+    </div>
     </div>
   </div>
 </div>
@@ -437,12 +479,12 @@ body {
 <div class="toast" id="toast"></div>
 
 <script>
-var goals = { prot: 150, cal: 1800 };
+var goals = { prot: 150, cal: 1800, fat: 60, carb: 150 };
 var selected = {};
 var tab = 'foods';
 var search = '';
 var fam = 'all';
-var nextId = 100;
+var nextId = 400;
 var editingId = null;
 var topCollapsed = false;
 
@@ -454,92 +496,155 @@ var CATS = [
   { id: 'proteines_v', label: 'Sources Vegetales',      emoji: '🌱' },
   { id: 'legumes',     label: 'Legumes',                emoji: '🥦' },
   { id: 'feculents',   label: 'Feculents',              emoji: '🍚' },
+  { id: 'fruits',      label: 'Fruits & Oleagineux',    emoji: '🍎' },
+  { id: 'gras',        label: 'Gras & Comparaison',     emoji: '⚠️' },
   { id: 'custom',      label: 'Mes Aliments',           emoji: '⭐' },
 ];
 
 var FOODS = [
-  { id:1,  cat:'viande',      name:'Blanc de dinde',         emoji:'🦃', cal:104, prot:22 },
-  { id:2,  cat:'viande',      name:'Blanc de poulet',        emoji:'🐔', cal:110, prot:23 },
-  { id:3,  cat:'viande',      name:'Boeuf hache 5% MG',      emoji:'🐄', cal:137, prot:21 },
-  { id:4,  cat:'viande',      name:'Bison / Gibier',         emoji:'🦬', cal:109, prot:22 },
-  { id:5,  cat:'viande',      name:'Jambon dinde/poulet',    emoji:'🥙', cal:100, prot:18 },
-  { id:6,  cat:'viande',      name:'Jambon porc degraisse',  emoji:'🐖', cal:107, prot:18 },
-  { id:7,  cat:'viande',      name:'Viande des Grisons',     emoji:'🥩', cal:145, prot:28 },
-  { id:8,  cat:'viande',      name:'Bacon de dinde',         emoji:'🥓', cal:120, prot:17 },
-  { id:9,  cat:'viande',      name:'Escalope de veau',       emoji:'🐂', cal:105, prot:21 },
-  { id:10, cat:'viande',      name:'Roti de boeuf',          emoji:'🍖', cal:140, prot:26 },
-  { id:11, cat:'viande',      name:'Coeur de boeuf',         emoji:'❤️', cal:112, prot:17 },
-  { id:12, cat:'viande',      name:'Filet de porc mignon',   emoji:'🐷', cal:108, prot:22 },
-  { id:13, cat:'poisson',     name:'Crevettes / Gambas',     emoji:'🦐', cal:85,  prot:18 },
-  { id:14, cat:'poisson',     name:'Cabillaud / Colin',      emoji:'🐟', cal:82,  prot:18 },
-  { id:15, cat:'poisson',     name:'Thon au naturel',        emoji:'🐠', cal:116, prot:26 },
-  { id:16, cat:'poisson',     name:'Noix de Saint-Jacques',  emoji:'🐚', cal:88,  prot:17 },
-  { id:17, cat:'poisson',     name:'Sole / Limande',         emoji:'🐡', cal:79,  prot:16 },
-  { id:18, cat:'poisson',     name:'Mousseline de crabe',    emoji:'🦀', cal:75,  prot:10 },
-  { id:19, cat:'poisson',     name:'Calamar / Seiche',       emoji:'🦑', cal:75,  prot:16 },
-  { id:20, cat:'poisson',     name:'Moules (nature)',        emoji:'🦪', cal:86,  prot:12 },
-  { id:21, cat:'poisson',     name:'Saumon (vapeur)',        emoji:'🎣', cal:182, prot:20 },
-  { id:22, cat:'poisson',     name:'Sardine au naturel',     emoji:'🐟', cal:135, prot:19 },
-  { id:23, cat:'supplements', name:'Isolat de Whey',         emoji:'💪', cal:370, prot:90 },
-  { id:24, cat:'supplements', name:'Whey + lait ecreme',     emoji:'🧃', cal:380, prot:80 },
-  { id:25, cat:'supplements', name:'Caseine',                emoji:'🌙', cal:360, prot:82 },
-  { id:26, cat:'supplements', name:'Lait ecreme 0%',         emoji:'🥛', cal:34,  prot:3.4 },
-  { id:27, cat:'supplements', name:'Lait de soja',           emoji:'🫗', cal:33,  prot:3.3 },
-  { id:28, cat:'laitier',     name:"Blanc d'oeuf",           emoji:'🥚', cal:52,  prot:11 },
-  { id:29, cat:'laitier',     name:'Yaourt HP / Pudding',    emoji:'🫙', cal:59,  prot:10 },
-  { id:30, cat:'laitier',     name:'Skyr nature 0%',         emoji:'🍶', cal:63,  prot:11 },
-  { id:31, cat:'laitier',     name:'Fromage blanc 0%',       emoji:'🧊', cal:45,  prot:7.5 },
-  { id:32, cat:'laitier',     name:'Cottage cheese 0%',      emoji:'🧀', cal:72,  prot:12 },
-  { id:33, cat:'laitier',     name:'Petit-suisse 0%',        emoji:'🥄', cal:50,  prot:8 },
-  { id:34, cat:'laitier',     name:'Carre Frais 0%',         emoji:'🫙', cal:68,  prot:9 },
-  { id:35, cat:'laitier',     name:'Cancoillotte nature',    emoji:'🧈', cal:119, prot:11 },
-  { id:36, cat:'laitier',     name:'Fromage HP tartiner',    emoji:'🥐', cal:95,  prot:14 },
-  { id:37, cat:'laitier',     name:'Mozzarella Light',       emoji:'🫕', cal:149, prot:14 },
-  { id:38, cat:'laitier',     name:'Parmesan',               emoji:'🧀', cal:392, prot:36 },
-  { id:39, cat:'proteines_v', name:'Seitan',                 emoji:'🌾', cal:106, prot:21 },
-  { id:40, cat:'proteines_v', name:'Tofu soyeux',            emoji:'⬜', cal:55,  prot:5 },
-  { id:41, cat:'proteines_v', name:'Tofu ferme',             emoji:'🟫', cal:76,  prot:8 },
-  { id:42, cat:'proteines_v', name:'Tempeh nature',          emoji:'🍂', cal:193, prot:20 },
-  { id:43, cat:'proteines_v', name:'Levure dietetique',      emoji:'🌟', cal:325, prot:45 },
-  { id:44, cat:'proteines_v', name:'Edamames',               emoji:'🫛', cal:122, prot:11 },
-  { id:45, cat:'proteines_v', name:'Lentilles corail',       emoji:'🟠', cal:100, prot:8 },
-  { id:46, cat:'proteines_v', name:'Haricots rouges',        emoji:'🫘', cal:127, prot:8.7 },
-  { id:47, cat:'proteines_v', name:'Pois chiches (cuits)',   emoji:'🟡', cal:164, prot:8.9 },
-  { id:48, cat:'legumes',     name:'Brocoli',                emoji:'🥦', cal:34,  prot:2.8 },
-  { id:49, cat:'legumes',     name:'Epinards frais',         emoji:'🥬', cal:23,  prot:2.9 },
-  { id:50, cat:'legumes',     name:'Champignons de Paris',   emoji:'🍄', cal:22,  prot:3.1 },
-  { id:51, cat:'legumes',     name:'Haricots verts',         emoji:'🫛', cal:31,  prot:1.8 },
-  { id:52, cat:'legumes',     name:'Courgette',              emoji:'🥒', cal:17,  prot:1.2 },
-  { id:53, cat:'legumes',     name:'Tomate',                 emoji:'🍅', cal:18,  prot:0.9 },
-  { id:54, cat:'legumes',     name:'Concombre',              emoji:'🥒', cal:12,  prot:0.6 },
-  { id:55, cat:'legumes',     name:'Poivron rouge',          emoji:'🫑', cal:31,  prot:1.0 },
-  { id:56, cat:'legumes',     name:'Carotte',                emoji:'🥕', cal:41,  prot:0.9 },
-  { id:57, cat:'legumes',     name:'Chou-fleur',             emoji:'🥦', cal:25,  prot:1.9 },
-  { id:58, cat:'legumes',     name:'Salade verte',           emoji:'🥗', cal:15,  prot:1.3 },
-  { id:59, cat:'legumes',     name:'Poireau',                emoji:'🌿', cal:61,  prot:1.5 },
-  { id:60, cat:'legumes',     name:'Betterave rouge',        emoji:'🔴', cal:43,  prot:1.6 },
-  { id:61, cat:'legumes',     name:'Artichaut',              emoji:'🌵', cal:47,  prot:3.3 },
-  { id:62, cat:'legumes',     name:'Endive',                 emoji:'🥬', cal:17,  prot:0.9 },
-  { id:63, cat:'legumes',     name:'Radis',                  emoji:'🌸', cal:16,  prot:0.7 },
-  { id:64, cat:'legumes',     name:'Aubergine',              emoji:'🍆', cal:25,  prot:1.0 },
-  { id:65, cat:'legumes',     name:'Petits pois',            emoji:'🟢', cal:81,  prot:5.4 },
-  { id:66, cat:'legumes',     name:'Asperges',               emoji:'🌱', cal:20,  prot:2.2 },
-  { id:67, cat:'legumes',     name:'Celeri branche',         emoji:'🌿', cal:16,  prot:0.7 },
-  { id:68, cat:'legumes',     name:'Navet',                  emoji:'⚪', cal:28,  prot:0.9 },
-  { id:69, cat:'feculents',   name:'Riz blanc (cuit)',       emoji:'🍚', cal:130, prot:2.7 },
-  { id:70, cat:'feculents',   name:'Riz complet (cuit)',     emoji:'🌾', cal:123, prot:2.6 },
-  { id:71, cat:'feculents',   name:'Pates blanches (cuites)',emoji:'🍝', cal:158, prot:5.8 },
-  { id:72, cat:'feculents',   name:'Pates completes (cuites)',emoji:'🍜',cal:149, prot:5.5 },
-  { id:73, cat:'feculents',   name:'Pomme de terre (cuite)', emoji:'🥔', cal:77,  prot:2.0 },
-  { id:74, cat:'feculents',   name:'Patate douce (cuite)',   emoji:'🍠', cal:86,  prot:1.6 },
-  { id:75, cat:'feculents',   name:'Quinoa (cuit)',          emoji:'🫙', cal:120, prot:4.4 },
-  { id:76, cat:'feculents',   name:'Boulgour (cuit)',        emoji:'🌰', cal:83,  prot:3.1 },
-  { id:77, cat:'feculents',   name:'Semoule (cuite)',        emoji:'🫓', cal:150, prot:4.5 },
-  { id:78, cat:'feculents',   name:'Pain complet',           emoji:'🍞', cal:247, prot:9.0 },
-  { id:79, cat:'feculents',   name:'Flocons d avoine',       emoji:'🥣', cal:372, prot:13.5 },
-  { id:80, cat:'feculents',   name:'Lentilles vertes (cuites)',emoji:'🟤',cal:116, prot:9.0 },
-  { id:81, cat:'feculents',   name:'Haricots blancs (cuits)',emoji:'⚪', cal:118, prot:7.5 },
-  { id:82, cat:'feculents',   name:'Mais en grain',          emoji:'🌽', cal:108, prot:3.2 },
+  // cat | name | emoji | cal | prot | fat | carb | fatGrade
+  // ── VOLAILLES & VIANDES ──
+  { id:1,  cat:'viande', name:'Blanc de dinde',          emoji:'🦃', cal:104, prot:22,  fat:1.0,  carb:0,   fatGrade:'g' },
+  { id:2,  cat:'viande', name:'Blanc de poulet',         emoji:'🐔', cal:110, prot:23,  fat:1.2,  carb:0,   fatGrade:'g' },
+  { id:9,  cat:'viande', name:'Escalope de veau',        emoji:'🐂', cal:105, prot:21,  fat:2.5,  carb:0,   fatGrade:'o' },
+  { id:12, cat:'viande', name:'Filet de porc mignon',    emoji:'🐷', cal:108, prot:22,  fat:3.5,  carb:0,   fatGrade:'o' },
+  { id:5,  cat:'viande', name:'Jambon dinde/poulet',     emoji:'🥙', cal:100, prot:18,  fat:2.5,  carb:1,   fatGrade:'o' },
+  { id:6,  cat:'viande', name:'Jambon porc degraisse',   emoji:'🐖', cal:107, prot:18,  fat:3.5,  carb:1,   fatGrade:'o' },
+  { id:7,  cat:'viande', name:'Viande des Grisons',      emoji:'🥩', cal:145, prot:28,  fat:3.0,  carb:1,   fatGrade:'o' },
+  { id:8,  cat:'viande', name:'Bacon de dinde',          emoji:'🥓', cal:120, prot:17,  fat:5.0,  carb:1,   fatGrade:'o' },
+  { id:11, cat:'viande', name:'Coeur de boeuf',          emoji:'❤️', cal:112, prot:17,  fat:3.8,  carb:0,   fatGrade:'o' },
+  { id:4,  cat:'viande', name:'Bison / Gibier',          emoji:'🦬', cal:109, prot:22,  fat:2.5,  carb:0,   fatGrade:'g' },
+  { id:3,  cat:'viande', name:'Boeuf hache 5% MG',       emoji:'🐄', cal:137, prot:21,  fat:5.0,  carb:0,   fatGrade:'o' },
+  { id:10, cat:'viande', name:'Roti de boeuf',           emoji:'🍖', cal:140, prot:26,  fat:5.0,  carb:0,   fatGrade:'o' },
+  { id:83, cat:'viande', name:'Boeuf hache 20% MG',      emoji:'🐄', cal:254, prot:17,  fat:20.0, carb:0,   fatGrade:'r' },
+  { id:84, cat:'viande', name:'Saucisson sec',           emoji:'🌭', cal:430, prot:22,  fat:38.0, carb:1,   fatGrade:'r' },
+  { id:85, cat:'viande', name:'Merguez',                 emoji:'🌭', cal:285, prot:16,  fat:25.0, carb:1,   fatGrade:'r' },
+  { id:86, cat:'viande', name:'Rillettes de porc',       emoji:'🥫', cal:446, prot:13,  fat:43.0, carb:1,   fatGrade:'r' },
+  // ── POISSONS & CRUSTACES ──
+  { id:19, cat:'poisson', name:'Calamar / Seiche',       emoji:'🦑', cal:75,  prot:16,  fat:1.4,  carb:1.5, fatGrade:'g' },
+  { id:18, cat:'poisson', name:'Mousseline de crabe',    emoji:'🦀', cal:75,  prot:10,  fat:2.0,  carb:6,   fatGrade:'o' },
+  { id:17, cat:'poisson', name:'Sole / Limande',         emoji:'🐡', cal:79,  prot:16,  fat:1.2,  carb:0,   fatGrade:'g' },
+  { id:14, cat:'poisson', name:'Cabillaud / Colin',      emoji:'🐟', cal:82,  prot:18,  fat:0.7,  carb:0,   fatGrade:'g' },
+  { id:13, cat:'poisson', name:'Crevettes / Gambas',     emoji:'🦐', cal:85,  prot:18,  fat:0.9,  carb:0.9, fatGrade:'g' },
+  { id:20, cat:'poisson', name:'Moules (nature)',        emoji:'🦪', cal:86,  prot:12,  fat:2.2,  carb:3.7, fatGrade:'g' },
+  { id:16, cat:'poisson', name:'Noix de Saint-Jacques',  emoji:'🐚', cal:88,  prot:17,  fat:0.8,  carb:3.5, fatGrade:'g' },
+  { id:15, cat:'poisson', name:'Thon au naturel',        emoji:'🐠', cal:116, prot:26,  fat:1.0,  carb:0,   fatGrade:'g' },
+  { id:22, cat:'poisson', name:'Sardine au naturel',     emoji:'🐟', cal:135, prot:19,  fat:9.0,  carb:0,   fatGrade:'g' },
+  { id:21, cat:'poisson', name:'Saumon (vapeur)',        emoji:'🎣', cal:182, prot:20,  fat:12.0, carb:0,   fatGrade:'g' },
+  // ── SUPPLEMENTS ──
+  { id:27, cat:'supplements', name:'Lait de soja',        emoji:'🫗', cal:33,  prot:3.3, fat:1.8,  carb:2.5, fatGrade:'g' },
+  { id:26, cat:'supplements', name:'Lait ecreme 0%',      emoji:'🥛', cal:34,  prot:3.4, fat:0.1,  carb:5,   fatGrade:'g' },
+  { id:25, cat:'supplements', name:'Caseine',             emoji:'🌙', cal:360, prot:82,  fat:1.0,  carb:6,   fatGrade:'g' },
+  { id:23, cat:'supplements', name:'Isolat de Whey',      emoji:'💪', cal:370, prot:90,  fat:1.5,  carb:5,   fatGrade:'g' },
+  { id:24, cat:'supplements', name:'Whey + lait ecreme',  emoji:'🧃', cal:380, prot:80,  fat:2.0,  carb:8,   fatGrade:'o' },
+  // ── PRODUITS LAITIERS ──
+  { id:31, cat:'laitier', name:'Fromage blanc 0%',        emoji:'🧊', cal:45,  prot:7.5, fat:0.1,  carb:4,   fatGrade:'g' },
+  { id:33, cat:'laitier', name:'Petit-suisse 0%',         emoji:'🥄', cal:50,  prot:8,   fat:0.2,  carb:4,   fatGrade:'g' },
+  { id:28, cat:'laitier', name:"Blanc d'oeuf",            emoji:'🥚', cal:52,  prot:11,  fat:0.2,  carb:0.7, fatGrade:'g' },
+  { id:29, cat:'laitier', name:'Yaourt HP / Pudding',     emoji:'🫙', cal:59,  prot:10,  fat:0.8,  carb:5,   fatGrade:'o' },
+  { id:30, cat:'laitier', name:'Skyr nature 0%',          emoji:'🍶', cal:63,  prot:11,  fat:0.4,  carb:4,   fatGrade:'o' },
+  { id:34, cat:'laitier', name:'Carre Frais 0%',          emoji:'🫙', cal:68,  prot:9,   fat:1.0,  carb:3,   fatGrade:'o' },
+  { id:32, cat:'laitier', name:'Cottage cheese 0%',       emoji:'🧀', cal:72,  prot:12,  fat:0.4,  carb:2.7, fatGrade:'g' },
+  { id:36, cat:'laitier', name:'Fromage HP tartiner',     emoji:'🥐', cal:95,  prot:14,  fat:3.0,  carb:4,   fatGrade:'o' },
+  { id:35, cat:'laitier', name:'Cancoillotte nature',     emoji:'🧈', cal:119, prot:11,  fat:5.0,  carb:2,   fatGrade:'o' },
+  { id:37, cat:'laitier', name:'Mozzarella Light',        emoji:'🫕', cal:149, prot:14,  fat:8.0,  carb:0.5, fatGrade:'o' },
+  { id:38, cat:'laitier', name:'Parmesan',                emoji:'🧀', cal:392, prot:36,  fat:26.0, carb:0,   fatGrade:'o' },
+  // ── SOURCES VEGETALES PROTEINEES ──
+  { id:40, cat:'proteines_v', name:'Tofu soyeux',         emoji:'⬜', cal:55,  prot:5,   fat:2.7,  carb:2.5, fatGrade:'g' },
+  { id:41, cat:'proteines_v', name:'Tofu ferme',          emoji:'🟫', cal:76,  prot:8,   fat:4.5,  carb:1.9, fatGrade:'g' },
+  { id:39, cat:'proteines_v', name:'Seitan',              emoji:'🌾', cal:106, prot:21,  fat:1.9,  carb:14,  fatGrade:'g' },
+  { id:45, cat:'proteines_v', name:'Lentilles corail',    emoji:'🟠', cal:100, prot:8,   fat:0.4,  carb:17,  fatGrade:'g' },
+  { id:44, cat:'proteines_v', name:'Edamames',            emoji:'🫛', cal:122, prot:11,  fat:5.2,  carb:8,   fatGrade:'g' },
+  { id:46, cat:'proteines_v', name:'Haricots rouges',     emoji:'🫘', cal:127, prot:8.7, fat:0.5,  carb:22,  fatGrade:'g' },
+  { id:42, cat:'proteines_v', name:'Tempeh nature',       emoji:'🍂', cal:193, prot:20,  fat:10.8, carb:7.6, fatGrade:'g' },
+  { id:47, cat:'proteines_v', name:'Pois chiches (cuits)',emoji:'🟡', cal:164, prot:8.9, fat:2.6,  carb:27,  fatGrade:'g' },
+  { id:43, cat:'proteines_v', name:'Levure dietetique',   emoji:'🌟', cal:325, prot:45,  fat:2.0,  carb:38,  fatGrade:'g' },
+  // ── LEGUMES ──
+  { id:54, cat:'legumes', name:'Concombre',               emoji:'🥒', cal:12,  prot:0.6, fat:0.1,  carb:2.2, fatGrade:'g' },
+  { id:67, cat:'legumes', name:'Celeri branche',          emoji:'🌿', cal:16,  prot:0.7, fat:0.2,  carb:2.8, fatGrade:'g' },
+  { id:58, cat:'legumes', name:'Salade verte',            emoji:'🥗', cal:15,  prot:1.3, fat:0.2,  carb:1.3, fatGrade:'g' },
+  { id:63, cat:'legumes', name:'Radis',                   emoji:'🌸', cal:16,  prot:0.7, fat:0.1,  carb:2.9, fatGrade:'g' },
+  { id:62, cat:'legumes', name:'Endive',                  emoji:'🥬', cal:17,  prot:0.9, fat:0.1,  carb:2.6, fatGrade:'g' },
+  { id:52, cat:'legumes', name:'Courgette',               emoji:'🥒', cal:17,  prot:1.2, fat:0.3,  carb:3.4, fatGrade:'g' },
+  { id:53, cat:'legumes', name:'Tomate',                  emoji:'🍅', cal:18,  prot:0.9, fat:0.2,  carb:3.5, fatGrade:'g' },
+  { id:66, cat:'legumes', name:'Asperges',                emoji:'🌱', cal:20,  prot:2.2, fat:0.2,  carb:1.5, fatGrade:'g' },
+  { id:50, cat:'legumes', name:'Champignons de Paris',    emoji:'🍄', cal:22,  prot:3.1, fat:0.3,  carb:0.3, fatGrade:'g' },
+  { id:49, cat:'legumes', name:'Epinards frais',          emoji:'🥬', cal:23,  prot:2.9, fat:0.4,  carb:1.4, fatGrade:'g' },
+  { id:64, cat:'legumes', name:'Aubergine',               emoji:'🍆', cal:25,  prot:1.0, fat:0.2,  carb:5.5, fatGrade:'g' },
+  { id:57, cat:'legumes', name:'Chou-fleur',              emoji:'🥦', cal:25,  prot:1.9, fat:0.3,  carb:4,   fatGrade:'g' },
+  { id:68, cat:'legumes', name:'Navet',                   emoji:'⚪', cal:28,  prot:0.9, fat:0.1,  carb:5,   fatGrade:'g' },
+  { id:55, cat:'legumes', name:'Poivron rouge',           emoji:'🫑', cal:31,  prot:1.0, fat:0.3,  carb:6,   fatGrade:'g' },
+  { id:51, cat:'legumes', name:'Haricots verts',          emoji:'🫛', cal:31,  prot:1.8, fat:0.2,  carb:5.8, fatGrade:'g' },
+  { id:48, cat:'legumes', name:'Brocoli',                 emoji:'🥦', cal:34,  prot:2.8, fat:0.4,  carb:5,   fatGrade:'g' },
+  { id:56, cat:'legumes', name:'Carotte',                 emoji:'🥕', cal:41,  prot:0.9, fat:0.3,  carb:8.7, fatGrade:'g' },
+  { id:60, cat:'legumes', name:'Betterave rouge',         emoji:'🔴', cal:43,  prot:1.6, fat:0.1,  carb:9,   fatGrade:'g' },
+  { id:61, cat:'legumes', name:'Artichaut',               emoji:'🌵', cal:47,  prot:3.3, fat:0.2,  carb:10,  fatGrade:'g' },
+  { id:59, cat:'legumes', name:'Poireau',                 emoji:'🌿', cal:61,  prot:1.5, fat:0.3,  carb:12,  fatGrade:'g' },
+  { id:65, cat:'legumes', name:'Petits pois',             emoji:'🟢', cal:81,  prot:5.4, fat:0.4,  carb:14,  fatGrade:'g' },
+  // ── FECULENTS ──
+  { id:73, cat:'feculents', name:'Pomme de terre (cuite)',emoji:'🥔', cal:77,  prot:2.0,  fat:0.1,  carb:17,  fatGrade:'g' },
+  { id:76, cat:'feculents', name:'Boulgour (cuit)',       emoji:'🌰', cal:83,  prot:3.1,  fat:0.7,  carb:17,  fatGrade:'g' },
+  { id:74, cat:'feculents', name:'Patate douce (cuite)',  emoji:'🍠', cal:86,  prot:1.6,  fat:0.1,  carb:20,  fatGrade:'g' },
+  { id:75, cat:'feculents', name:'Quinoa (cuit)',         emoji:'🫙', cal:120, prot:4.4,  fat:1.9,  carb:21,  fatGrade:'g' },
+  { id:70, cat:'feculents', name:'Riz complet (cuit)',    emoji:'🌾', cal:123, prot:2.6,  fat:0.9,  carb:25,  fatGrade:'g' },
+  { id:69, cat:'feculents', name:'Riz blanc (cuit)',      emoji:'🍚', cal:130, prot:2.7,  fat:0.3,  carb:28,  fatGrade:'g' },
+  { id:82, cat:'feculents', name:'Mais en grain',         emoji:'🌽', cal:108, prot:3.2,  fat:1.4,  carb:22,  fatGrade:'g' },
+  { id:80, cat:'feculents', name:'Lentilles vertes (cuites)',emoji:'🟤',cal:116,prot:9.0, fat:0.4,  carb:20,  fatGrade:'g' },
+  { id:81, cat:'feculents', name:'Haricots blancs (cuits)',emoji:'⚪', cal:118, prot:7.5,  fat:0.5,  carb:20,  fatGrade:'g' },
+  { id:72, cat:'feculents', name:'Pates completes (cuites)',emoji:'🍜',cal:149, prot:5.5, fat:1.1,  carb:28,  fatGrade:'g' },
+  { id:71, cat:'feculents', name:'Pates blanches (cuites)',emoji:'🍝', cal:158, prot:5.8, fat:0.9,  carb:33,  fatGrade:'g' },
+  { id:77, cat:'feculents', name:'Semoule (cuite)',       emoji:'🫓', cal:150, prot:4.5,  fat:0.6,  carb:33,  fatGrade:'g' },
+  { id:78, cat:'feculents', name:'Pain complet',          emoji:'🍞', cal:247, prot:9.0,  fat:3.4,  carb:44,  fatGrade:'o' },
+  { id:79, cat:'feculents', name:'Flocons d avoine',      emoji:'🥣', cal:372, prot:13.5, fat:6.9,  carb:60,  fatGrade:'g' },
+  // ── FRUITS & OLEAGINEUX ──
+  { id:219, cat:'fruits', name:'Citron',                  emoji:'🍋', cal:29,  prot:1.1,  fat:0.3,  carb:3,   fatGrade:'g' },
+  { id:200, cat:'fruits', name:'Pasteque',                emoji:'🍉', cal:30,  prot:0.6,  fat:0.2,  carb:7.5, fatGrade:'g' },
+  { id:227, cat:'fruits', name:'Cerise de Barbade',       emoji:'🍒', cal:32,  prot:0.4,  fat:0.1,  carb:7,   fatGrade:'g' },
+  { id:201, cat:'fruits', name:'Fraises',                 emoji:'🍓', cal:32,  prot:0.7,  fat:0.3,  carb:7.7, fatGrade:'g' },
+  { id:202, cat:'fruits', name:'Melon',                   emoji:'🍈', cal:34,  prot:0.8,  fat:0.2,  carb:7.4, fatGrade:'g' },
+  { id:205, cat:'fruits', name:'Pamplemousse',            emoji:'🍊', cal:42,  prot:0.8,  fat:0.1,  carb:9,   fatGrade:'g' },
+  { id:221, cat:'fruits', name:'Papaye',                  emoji:'🧡', cal:43,  prot:0.5,  fat:0.3,  carb:10,  fatGrade:'g' },
+  { id:203, cat:'fruits', name:'Peche / Nectarine',       emoji:'🍑', cal:44,  prot:0.9,  fat:0.3,  carb:10,  fatGrade:'g' },
+  { id:206, cat:'fruits', name:'Orange',                  emoji:'🍊', cal:47,  prot:0.9,  fat:0.1,  carb:11,  fatGrade:'g' },
+  { id:204, cat:'fruits', name:'Abricot',                 emoji:'🍑', cal:48,  prot:1.4,  fat:0.4,  carb:11,  fatGrade:'g' },
+  { id:217, cat:'fruits', name:'Ananas',                  emoji:'🍍', cal:50,  prot:0.5,  fat:0.1,  carb:12,  fatGrade:'g' },
+  { id:212, cat:'fruits', name:'Framboises',              emoji:'🫐', cal:52,  prot:1.2,  fat:0.7,  carb:11,  fatGrade:'g' },
+  { id:209, cat:'fruits', name:'Pomme',                   emoji:'🍎', cal:52,  prot:0.3,  fat:0.2,  carb:13,  fatGrade:'g' },
+  { id:207, cat:'fruits', name:'Mandarine / Clementine',  emoji:'🍊', cal:53,  prot:0.8,  fat:0.2,  carb:12,  fatGrade:'g' },
+  { id:213, cat:'fruits', name:'Mures / Myrtilles',       emoji:'🫐', cal:55,  prot:0.7,  fat:0.5,  carb:12,  fatGrade:'g' },
+  { id:211, cat:'fruits', name:'Prune',                   emoji:'🍑', cal:55,  prot:0.8,  fat:0.3,  carb:12,  fatGrade:'g' },
+  { id:210, cat:'fruits', name:'Poire',                   emoji:'🍐', cal:57,  prot:0.4,  fat:0.1,  carb:13,  fatGrade:'g' },
+  { id:226, cat:'fruits', name:'Coing',                   emoji:'🍐', cal:57,  prot:0.4,  fat:0.1,  carb:14,  fatGrade:'g' },
+  { id:208, cat:'fruits', name:'Kiwi',                    emoji:'🥝', cal:58,  prot:1.1,  fat:0.5,  carb:14,  fatGrade:'g' },
+  { id:214, cat:'fruits', name:'Cerises',                 emoji:'🍒', cal:63,  prot:1.1,  fat:0.3,  carb:15,  fatGrade:'g' },
+  { id:225, cat:'fruits', name:'Mirabelle',               emoji:'🟡', cal:65,  prot:0.6,  fat:0.1,  carb:15,  fatGrade:'g' },
+  { id:216, cat:'fruits', name:'Mangue',                  emoji:'🥭', cal:65,  prot:0.8,  fat:0.4,  carb:15,  fatGrade:'g' },
+  { id:222, cat:'fruits', name:'Litchi',                  emoji:'🔴', cal:66,  prot:0.8,  fat:0.4,  carb:16,  fatGrade:'g' },
+  { id:215, cat:'fruits', name:'Raisins',                 emoji:'🍇', cal:69,  prot:0.7,  fat:0.2,  carb:17,  fatGrade:'g' },
+  { id:218, cat:'fruits', name:'Figue fraiche',           emoji:'🟣', cal:74,  prot:0.8,  fat:0.3,  carb:18,  fatGrade:'g' },
+  { id:224, cat:'fruits', name:'Kaki',                    emoji:'🟠', cal:81,  prot:0.6,  fat:0.4,  carb:19,  fatGrade:'g' },
+  { id:220, cat:'fruits', name:'Grenade',                 emoji:'🔴', cal:83,  prot:1.7,  fat:1.2,  carb:19,  fatGrade:'g' },
+  { id:223, cat:'fruits', name:'Banane',                  emoji:'🍌', cal:89,  prot:1.1,  fat:0.3,  carb:23,  fatGrade:'g' },
+  { id:228, cat:'fruits', name:'Avocat',                  emoji:'🥑', cal:160, prot:2.0,  fat:15.0, carb:2,   fatGrade:'g' },
+  { id:229, cat:'fruits', name:'Noix de coco (chair)',    emoji:'🥥', cal:354, prot:3.3,  fat:33.0, carb:15,  fatGrade:'o' },
+  { id:232, cat:'fruits', name:'Noix de cajou',           emoji:'🫘', cal:553, prot:18.2, fat:44.0, carb:30,  fatGrade:'g' },
+  { id:230, cat:'fruits', name:'Amandes',                 emoji:'🫘', cal:579, prot:21.0, fat:49.0, carb:22,  fatGrade:'g' },
+  { id:233, cat:'fruits', name:'Noisettes',               emoji:'🟤', cal:628, prot:15.0, fat:61.0, carb:17,  fatGrade:'g' },
+  { id:231, cat:'fruits', name:'Noix',                    emoji:'🟤', cal:654, prot:15.2, fat:65.0, carb:7,   fatGrade:'g' },
+  // ── GRAS & COMPARAISON ──
+  { id:311, cat:'gras', name:'Oeuf entier (1 oeuf=50g)', emoji:'🥚', cal:143, prot:13.0, fat:10.0, carb:0.7, fatGrade:'o' },
+  { id:300, cat:'gras', name:'Creme fraiche legere 15%', emoji:'🫙', cal:162, prot:3.0,  fat:15.0, carb:3.5, fatGrade:'o' },
+  { id:303, cat:'gras', name:'Camembert',                emoji:'🧀', cal:264, prot:19.0, fat:21.0, carb:0.5, fatGrade:'o' },
+  { id:301, cat:'gras', name:'Creme fraiche entiere',    emoji:'🫙', cal:292, prot:2.5,  fat:30.0, carb:2.8, fatGrade:'r' },
+  { id:302, cat:'gras', name:'Fromage raclette',         emoji:'🧀', cal:367, prot:23.0, fat:30.0, carb:0.5, fatGrade:'r' },
+  { id:305, cat:'gras', name:'Beurre de cacahuete',      emoji:'🥜', cal:588, prot:25.0, fat:50.0, carb:16,  fatGrade:'o' },
+  { id:312, cat:'gras', name:'Cheddar',                  emoji:'🧀', cal:403, prot:25.0, fat:33.0, carb:1.3, fatGrade:'r' },
+  { id:309, cat:'gras', name:'Chocolat noir 70%',        emoji:'🍫', cal:598, prot:7.8,  fat:42.0, carb:46,  fatGrade:'o' },
+  { id:310, cat:'gras', name:'Nutella',                  emoji:'🍫', cal:530, prot:6.0,  fat:31.0, carb:57,  fatGrade:'r' },
+  { id:308, cat:'gras', name:'Chips',                    emoji:'🥔', cal:536, prot:6.0,  fat:35.0, carb:53,  fatGrade:'r' },
+  { id:304, cat:'gras', name:'Beurre',                   emoji:'🧈', cal:737, prot:0.9,  fat:81.0, carb:0.5, fatGrade:'r' },
+  { id:306, cat:'gras', name:'Huile d olive',            emoji:'🫒', cal:884, prot:0.0,  fat:100.0,carb:0,   fatGrade:'o' },
+  { id:307, cat:'gras', name:'Huile de tournesol',       emoji:'🌻', cal:884, prot:0.0,  fat:100.0,carb:0,   fatGrade:'r' },
 ];
 
 // ── DATE ──
@@ -559,7 +664,7 @@ function todayKey() {
 function load() {
   try {
     var s = localStorage.getItem('pt8_sel'); if (s) selected = JSON.parse(s);
-    var g = localStorage.getItem('pt8_goals'); if (g) goals = JSON.parse(g);
+    var g = localStorage.getItem('pt8_goals'); if (g) { var pg = JSON.parse(g); goals = { prot: pg.prot||150, cal: pg.cal||1800, fat: pg.fat||60, carb: pg.carb||150 }; }
     var ov = localStorage.getItem('pt8_overrides');
     if (ov) {
       var overrides = JSON.parse(ov);
@@ -571,9 +676,9 @@ function load() {
     var cu = localStorage.getItem('pt8_custom');
     if (cu) {
       var c = JSON.parse(cu);
-      FOODS = FOODS.filter(function(f) { return f.id < 100; });
+      FOODS = FOODS.filter(function(f) { return f.id < 400; });
       FOODS = FOODS.concat(c);
-      if (c.length) nextId = Math.max.apply(null, c.map(function(f) { return f.id; })) + 1;
+      if (c.length) nextId = Math.max(400, Math.max.apply(null, c.map(function(f) { return f.id; })) + 1);
     }
   } catch(e) {}
 }
@@ -582,7 +687,7 @@ function save() {
   try {
     localStorage.setItem('pt8_sel', JSON.stringify(selected));
     localStorage.setItem('pt8_goals', JSON.stringify(goals));
-    localStorage.setItem('pt8_custom', JSON.stringify(FOODS.filter(function(f) { return f.id >= 100; })));
+    localStorage.setItem('pt8_custom', JSON.stringify(FOODS.filter(function(f) { return f.id >= 400; })));
   } catch(e) {}
 }
 
@@ -602,7 +707,7 @@ function saveDayToHistory() {
     if (t.prot === 0 && t.cal === 0) return;
     var hist = getHistory();
     var key = todayKey();
-    hist[key] = { prot: t.prot, cal: t.cal, ts: Date.now() };
+    hist[key] = { prot: t.prot, cal: t.cal, fat: t.fat, carb: t.carb, ts: Date.now() };
     localStorage.setItem('pt8_history', JSON.stringify(hist));
   } catch(e) {}
 }
@@ -616,13 +721,23 @@ function getHistory() {
 
 // ── TOTALS ──
 function totals() {
-  var c = 0, p = 0;
+  var c = 0, p = 0, fa = 0, cb = 0;
   Object.keys(selected).forEach(function(id) {
     var g = selected[id];
     var f = FOODS.find(function(x) { return x.id == id; });
-    if (f && g > 0) { c += (f.cal / 100) * g; p += (f.prot / 100) * g; }
+    if (f && g > 0) {
+      c  += (f.cal /100)*g;
+      p  += (f.prot/100)*g;
+      fa += ((f.fat ||0)/100)*g;
+      cb += ((f.carb||0)/100)*g;
+    }
   });
-  return { cal: Math.round(c), prot: Math.round(p * 10) / 10 };
+  return {
+    cal:  Math.round(c),
+    prot: Math.round(p*10)/10,
+    fat:  Math.round(fa*10)/10,
+    carb: Math.round(cb*10)/10
+  };
 }
 
 function updateUI() {
@@ -637,10 +752,47 @@ function updateUI() {
   document.getElementById('bar-cal').style.width = cp + '%';
   document.getElementById('pct-prot').textContent = Math.round(pp) + '%';
   document.getElementById('pct-cal').textContent = Math.round(cp) + '%';
+  // Fat goal
+  // Fat
+  document.getElementById('gv-fat').textContent = t.fat;
+  document.getElementById('ggoal-fat').textContent = goals.fat;
+  var fp2 = Math.min((t.fat / goals.fat) * 100, 100);
+  document.getElementById('bar-fat').style.width = fp2 + '%';
+  document.getElementById('pct-fat').textContent = Math.round(fp2) + '%';
+  // Carb
+  document.getElementById('gv-carb').textContent = t.carb;
+  document.getElementById('ggoal-carb').textContent = goals.carb;
+  var cp2 = Math.min((t.carb / goals.carb) * 100, 100);
+  document.getElementById('bar-carb').style.width = cp2 + '%';
+  document.getElementById('pct-carb').textContent = Math.round(cp2) + '%';
+  // Mode badge
+  var mb = document.getElementById('mode-badge');
+  if (t.cal > 50) {
+    mb.style.display = 'inline-block';
+    var carbKcal = t.carb * 4;
+    var fatKcal  = t.fat  * 9;
+    var carbRatio = carbKcal / (carbKcal + fatKcal + 1);
+    if (carbRatio < 0.25)      { mb.style.background='rgba(77,232,160,0.15)'; mb.style.color='#4de8a0'; mb.textContent='Mode Seche'; }
+    else if (carbRatio < 0.55) { mb.style.background='rgba(96,200,255,0.15)'; mb.style.color='#60c8ff'; mb.textContent='Equilibre'; }
+    else                       { mb.style.background='rgba(255,180,60,0.15)'; mb.style.color='#ffb43c'; mb.textContent='Mode Performance'; }
+  } else { mb.style.display = 'none'; }
+  // Fat quality info
+  var fqi = document.getElementById('fat-quality-info');
+  var ft = totals();
+  if (ft.fat > 0 && ft.cal > 0) {
+    var fatCalPct = Math.round((ft.fat * 9 / ft.cal) * 100);
+    fqi.style.display = 'block';
+    if (fatCalPct > 45) { fqi.style.color = '#ffaa44'; fqi.textContent = 'Attention : Volume faible, calories hautes (' + fatCalPct + '% des kcal)'; }
+    else if (fatCalPct > 30) { fqi.style.color = '#ffcc66'; fqi.textContent = 'Ratio gras modere : ' + fatCalPct + '% des calories'; }
+    else { fqi.style.color = '#4de8a0'; fqi.textContent = 'Bon ratio lipidique : ' + fatCalPct + '% des calories'; }
+  } else { fqi.style.display = 'none'; }
+  // Ratio badge
   var rb = document.getElementById('ratio-badge');
   if (t.cal > 0) {
+    var pPct = Math.round((t.prot*4/t.cal)*100);
+    var fPct = Math.round((t.fat*9/t.cal)*100);
     rb.style.display = 'block';
-    rb.textContent = Math.round((t.prot * 4 / t.cal) * 100) + '% des calories viennent des proteines';
+    var cPct = Math.round((t.carb*4/t.cal)*100); rb.textContent = 'Prot ' + pPct + '% | Gluc ' + cPct + '% | Lip ' + fPct + '% des kcal';
   } else { rb.style.display = 'none'; }
   saveDayToHistory();
 }
@@ -759,8 +911,8 @@ function foodHTML(food) {
   return '<div class="food-card ' + (on ? 'active' : '') + ' fi" id="card-' + food.id + '">'
     + '<span class="f-emoji">' + food.emoji + '</span>'
     + '<div class="f-info">'
-    + '<div class="f-name">' + food.name + (food.id >= 100 ? '<span class="custom-badge">perso</span>' : '') + '</div>'
-    + '<div class="f-macros"><span class="p">' + food.prot + 'g prot</span><span>·</span><span class="c">' + food.cal + 'kcal</span><span class="per">/100g</span></div>'
+    + '<div class="f-name">' + food.name + (food.id >= 400 ? '<span class="custom-badge">perso</span>' : '') + '</div>'
+    + '<div class="f-macros"><span class="p">' + food.prot + 'g prot</span><span>·</span><span class="c">' + food.cal + 'kcal</span><span>·</span><span class="fat-val fat-' + (food.fatGrade||'g') + '">' + (food.fat||0) + 'g lip</span><span>·</span><span class="carb-val">' + (food.carb||0) + 'g gluc</span></div>'
     + '</div>'
     + '<div class="f-right"><div class="f-top-row">'
     + '<button class="edit-btn" onclick="openEdit(' + food.id + ')">&#9998;</button>'
@@ -783,7 +935,12 @@ function upd(id, val) {
     var fp = Math.round((food.prot / 100) * g * 10) / 10;
     var el = card.querySelector('.f-calc');
     if (!el) { el = document.createElement('div'); el.className = 'f-calc'; card.querySelector('.f-right').appendChild(el); }
-    el.textContent = fp + 'g · ' + fc + ' kcal';
+    var fatAmt = Math.round(((food.fat||0)/100)*g*10)/10;
+    var fatLabel = '';
+    if(food.fatGrade==='g' && fatAmt>5) fatLabel = ' | 🟢 bon gras';
+    else if(food.fatGrade==='r') fatLabel = ' | 🔴 a limiter';
+    else if(food.fatGrade==='o' && fatAmt>10) fatLabel = ' | 🟡 modere';
+    el.textContent = fp + 'g prot · ' + fc + ' kcal · ' + fatAmt + 'g lip' + fatLabel;
   } else {
     card.classList.remove('active');
     var el2 = card.querySelector('.f-calc'); if (el2) el2.remove();
@@ -841,6 +998,8 @@ function renderSummary(c) {
   html += '<div class="total-card"><div class="total-lbl">TOTAL</div><div class="total-nums">'
     + '<div class="tn"><div class="v" style="color:#d4c0ff">' + t.prot + 'g</div><div class="l" style="color:#7a68c0">proteines</div></div>'
     + '<div class="tn"><div class="v" style="color:#ffc890">' + t.cal + '</div><div class="l" style="color:#a07050">kcal</div></div>'
+    + '<div class="tn"><div class="v" style="color:#90e8c0">' + t.fat + 'g</div><div class="l" style="color:#3a7a60">lipides</div></div>'
+    + '<div class="tn"><div class="v" style="color:#a0e0ff">' + t.carb + 'g</div><div class="l" style="color:#3a6080">glucides</div></div>'
     + '</div></div><button class="reset-btn" onclick="resetAll()">Reinitialiser la journee</button>';
   c.innerHTML = html;
 }
@@ -869,6 +1028,8 @@ function renderHistory(c) {
     var dayLabel = isToday ? 'Aujourd\'hui' : (dayNames[d.getDay()] + ' ' + d.getDate() + ' ' + monthNames[d.getMonth()]);
     var protPct = Math.min(Math.round((entry.prot / goals.prot) * 100), 100);
     var calPct  = Math.min(Math.round((entry.cal  / goals.cal)  * 100), 100);
+    var fatPct  = Math.min(Math.round(((entry.fat||0)  / (goals.fat||60))  * 100), 100);
+    var carbPct = Math.min(Math.round(((entry.carb||0) / (goals.carb||150)) * 100), 100);
     var protOk = entry.prot >= goals.prot * 0.8;
     var deltaText = protOk ? ('✓ ' + Math.round((entry.prot/goals.prot)*100) + '%') : (Math.round((entry.prot/goals.prot)*100) + '%');
     html += '<div class="hist-day fi">'
@@ -878,12 +1039,16 @@ function renderHistory(c) {
       + '</div>'
       + '<div class="hist-macros-row">'
       + '<div class="hist-macro"><div class="hist-macro-label p">Proteines</div><div class="hist-macro-val p">' + entry.prot + '</div><div class="hist-macro-unit">g / ' + goals.prot + 'g</div></div>'
-      + '<div style="width:1px;background:var(--border);margin:0 12px;align-self:stretch"></div>'
+      + '<div style="width:1px;background:var(--border);margin:0 10px;align-self:stretch"></div>'
       + '<div class="hist-macro"><div class="hist-macro-label c">Calories</div><div class="hist-macro-val c">' + entry.cal + '</div><div class="hist-macro-unit">kcal / ' + goals.cal + '</div></div>'
+      + '<div style="width:1px;background:var(--border);margin:0 10px;align-self:stretch"></div>'
+      + '<div class="hist-macro"><div class="hist-macro-label f">Lipides</div><div class="hist-macro-val f">' + (entry.fat||0) + '</div><div class="hist-macro-unit">g / ' + (goals.fat||60) + 'g</div></div>'
       + '</div>'
       + '<div class="hist-bar-row">'
       + '<div class="hist-bar-col"><div class="hist-bar-lbl"><span>Prot</span><span>' + protPct + '%</span></div><div class="hist-bar-bg"><div class="hist-bar-fill p" style="width:' + protPct + '%"></div></div></div>'
       + '<div class="hist-bar-col"><div class="hist-bar-lbl"><span>Cal</span><span>' + calPct + '%</span></div><div class="hist-bar-bg"><div class="hist-bar-fill c" style="width:' + calPct + '%"></div></div></div>'
+      + '<div class="hist-bar-col"><div class="hist-bar-lbl"><span>Lip</span><span>' + fatPct + '%</span></div><div class="hist-bar-bg"><div class="hist-bar-fill fat" style="width:' + fatPct + '%"></div></div></div>'
+      + '<div class="hist-bar-col"><div class="hist-bar-lbl"><span>Gluc</span><span>' + carbPct + '%</span></div><div class="hist-bar-bg"><div class="hist-bar-fill carb" style="width:' + carbPct + '%"></div></div></div>'
       + '</div></div>';
   });
   c.innerHTML = html;
@@ -891,14 +1056,14 @@ function renderHistory(c) {
 
 // ── ADD ──
 function renderAdd(c) {
-  var customs = FOODS.filter(function(f) { return f.id >= 100; });
+  var customs = FOODS.filter(function(f) { return f.id >= 400; });
   var html = '<div class="add-section"><div class="sec-title">Nouvel aliment</div>'
     + '<div class="f-label">Nom</div><input class="f-input" id="an" type="text" placeholder="Ex: Oeuf entier" autocomplete="off">'
     + '<div class="f-label">Emoji</div><input class="f-input" id="ae" type="text" placeholder="🍳" style="font-size:20px" maxlength="4">'
     + '<div class="f-label">Categorie</div><select class="f-select" id="ac">'
     + '<option value="viande">Volailles & Viandes</option><option value="poisson">Poissons & Crustaces</option>'
     + '<option value="supplements">Supplements</option><option value="laitier">Produits Laitiers</option>'
-    + '<option value="proteines_v">Sources Vegetales</option><option value="legumes">Legumes</option>'
+    + '<option value="proteines_v">Sources Vegetales</option><option value="legumes">Legumes</option><option value="fruits">Fruits &amp; Oleagineux</option><option value="gras">Gras &amp; Comparaison</option>'
     + '<option value="feculents">Feculents</option><option value="custom">Mes Aliments</option></select>'
     + '<div class="frow"><div class="fw"><div class="f-label">Proteines g/100g</div><input class="f-input" id="ap" type="number" min="0" max="100" placeholder="0"></div>'
     + '<div class="fw"><div class="f-label">Calories /100g</div><input class="f-input" id="acal" type="number" min="0" placeholder="0"></div></div>'
@@ -937,6 +1102,8 @@ function renderSettings(c) {
     + '<div class="settings-card">'
     + '<div class="settings-row"><div class="s-icon">💜</div><div class="s-info"><div class="s-lbl">Proteines</div><div class="s-desc">Objectif journalier</div></div><input class="s-input" id="sp" type="number" min="1" max="500" value="' + goals.prot + '"><span class="s-unit">g</span></div>'
     + '<div class="settings-row"><div class="s-icon">🔥</div><div class="s-info"><div class="s-lbl">Calories</div><div class="s-desc">Objectif journalier</div></div><input class="s-input" id="sc" type="number" min="1" max="10000" value="' + goals.cal + '"><span class="s-unit">kcal</span></div>'
+    + '<div class="settings-row"><div class="s-icon">🫧</div><div class="s-info"><div class="s-lbl">Lipides (Gras)</div><div class="s-desc">Objectif journalier</div></div><input class="s-input" id="sf" type="number" min="1" max="300" value="' + (goals.fat||60) + '"><span class="s-unit">g</span></div>'
+    + '<div class="settings-row"><div class="s-icon">⚡</div><div class="s-info"><div class="s-lbl">Glucides (Carbs)</div><div class="s-desc">Objectif journalier</div></div><input class="s-input" id="scar" type="number" min="1" max="1000" value="' + (goals.carb||150) + '"><span class="s-unit">g</span></div>'
     + '</div><button class="cta-btn" style="margin-top:14px" onclick="saveGoals()">Enregistrer les objectifs</button></div>'
     + '<div class="about-box">ProTrack v8.0<br>by <b>Tom Noel</b><br>Donnees sauvegardees sur cet appareil</div>';
 }
